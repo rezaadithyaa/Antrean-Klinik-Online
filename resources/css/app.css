@@ -2,8 +2,131 @@
 
 @source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
 @source '../../storage/framework/views/*.php';
+@source '../views/**/*.blade.php';
+@source '../js/**/*.js';
 
 @theme {
-    --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
-        'Segoe UI Symbol', 'Noto Color Emoji';
+    --font-sans: 'Poppins', ui-sans-serif, system-ui, sans-serif;
+    --font-display: 'Poppins', ui-sans-serif, system-ui, sans-serif;
+
+    /* Crisp Clinical White & Cool Mist Slate */
+    --color-paper: #F8FAFC;
+    --color-stone-soft: #F1F5F9;
+    --color-ink: #0F172A;
+
+    /* Emerald-Teal Brand & Buttons (WCAG AA >= 4.5:1 with white text on 700/800) */
+    --color-primary-50: #F0FDFA;
+    --color-primary-100: #CCFBF1;
+    --color-primary-200: #99F6E4;
+    --color-primary-600: #0D9488;
+    --color-primary-700: #0F766E;
+    --color-primary-800: #115E59;
+    --color-primary-900: #134E4A;
+
+    /* Semantic Alert Accent */
+    --color-accent-50: #FFF1F2;
+    --color-accent-600: #E11D48;
+    --color-accent-700: #BE123C;
+}
+
+@layer base {
+    html {
+        scroll-behavior: smooth;
+        font-family: var(--font-sans);
+        color: var(--color-ink);
+        background-color: #FFFFFF;
+    }
+
+    h1, h2, h3, h4, .font-display {
+        font-family: var(--font-display);
+        letter-spacing: -0.03em;
+    }
+
+    a[href],
+    button:not(:disabled),
+    summary,
+    select:not(:disabled),
+    label[for],
+    input[type="checkbox"]:not(:disabled),
+    input[type="radio"]:not(:disabled),
+    [role="button"]:not([aria-disabled="true"]),
+    [role="tab"]:not([aria-disabled="true"]) {
+        cursor: pointer;
+    }
+
+    button:disabled,
+    select:disabled,
+    input:disabled,
+    [aria-disabled="true"] {
+        cursor: not-allowed;
+    }
+
+    :focus-visible {
+        outline: 2px solid #0F766E;
+        outline-offset: 2px;
+    }
+}
+
+@keyframes shimmer {
+    0% { background-position: -200% 0; }
+    100% { background-position: 200% 0; }
+}
+
+.skeleton {
+    background: linear-gradient(90deg, #E2E8F0 25%, #F1F5F9 50%, #E2E8F0 75%);
+    background-size: 200% 100%;
+    animation: shimmer 1.5s infinite linear;
+}
+
+/* Queue cards move continuously from right to left. */
+.queue-marquee {
+    min-width: 0;
+    overflow: hidden;
+}
+
+.queue-marquee__track {
+    display: flex;
+    width: 200%;
+    animation: queue-marquee-left 28s linear infinite;
+}
+
+.queue-marquee__group {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1rem;
+    flex: 0 0 50%;
+}
+
+.queue-marquee__card {
+    min-width: 0;
+}
+
+.queue-marquee:hover .queue-marquee__track,
+.queue-marquee:focus-within .queue-marquee__track {
+    animation-play-state: paused;
+}
+
+@keyframes queue-marquee-left {
+    to { transform: translateX(-50%); }
+}
+
+@media (max-width: 639px) {
+    .queue-marquee__group {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media print {
+    .no-print { display: none !important; }
+    body { background: #ffffff !important; color: #000000 !important; }
+    .print-card { border: 1px solid #cbd5e1 !important; box-shadow: none !important; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
 }
