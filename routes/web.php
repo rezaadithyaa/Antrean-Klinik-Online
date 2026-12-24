@@ -1,15 +1,5 @@
 <?php
 
-use App\Http\Controllers\AuthController;
-use Illuminate\Support\Facades\Route;
-use App\Http\Controllers\ProfileController;
-use App\Http\Controllers\PublicController;
-use App\Http\Controllers\Pasien\DashboardController as PasienDashboardController;
-use App\Http\Controllers\Pasien\HistoryController as PasienHistoryController;
-use App\Http\Controllers\Pasien\QueueController as PasienQueueController;
-use App\Http\Controllers\Dokter\DashboardController as DokterDashboardController;
-use App\Http\Controllers\Dokter\ExaminationController as DokterExaminationController;
-use App\Http\Controllers\Dokter\VerificationController as DokterVerificationController;
 use App\Http\Controllers\Admin\ArticleController as AdminArticleController;
 use App\Http\Controllers\Admin\DashboardController as AdminDashboardController;
 use App\Http\Controllers\Admin\DoctorController as AdminDoctorController;
@@ -18,6 +8,16 @@ use App\Http\Controllers\Admin\PolyclinicController as AdminPolyclinicController
 use App\Http\Controllers\Admin\PrescriptionController as AdminPrescriptionController;
 use App\Http\Controllers\Admin\QueueController as AdminQueueController;
 use App\Http\Controllers\Admin\ScheduleController as AdminScheduleController;
+use App\Http\Controllers\AuthController;
+use App\Http\Controllers\Dokter\DashboardController as DokterDashboardController;
+use App\Http\Controllers\Dokter\ExaminationController as DokterExaminationController;
+use App\Http\Controllers\Dokter\VerificationController as DokterVerificationController;
+use App\Http\Controllers\Pasien\DashboardController as PasienDashboardController;
+use App\Http\Controllers\Pasien\HistoryController as PasienHistoryController;
+use App\Http\Controllers\Pasien\QueueController as PasienQueueController;
+use App\Http\Controllers\ProfileController;
+use App\Http\Controllers\PublicController;
+use Illuminate\Support\Facades\Route;
 
 // Public & Informasi Umum
 Route::get('/', [PublicController::class, 'home'])->name('home');
