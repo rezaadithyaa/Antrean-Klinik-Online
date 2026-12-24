@@ -4,6 +4,9 @@ use App\Http\Controllers\AuthController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\PublicController;
+use App\Http\Controllers\Pasien\DashboardController as PasienDashboardController;
+use App\Http\Controllers\Pasien\HistoryController as PasienHistoryController;
+use App\Http\Controllers\Pasien\QueueController as PasienQueueController;
 
 // Public & Informasi Umum
 Route::get('/', [PublicController::class, 'home'])->name('home');
@@ -31,9 +34,13 @@ Route::middleware('auth')->group(function () {
 
 // Portal Pasien
 Route::middleware(['auth', 'role:pasien'])->prefix('pasien')->name('pasien.')->group(function () {
-    Route::view('/dashboard', 'pasien.dashboard')->name('dashboard');
-    Route::view('/daftar-antrean', 'pasien.daftar-antrean')->name('daftar-antrean');
-    Route::view('/riwayat', 'pasien.riwayat')->name('riwayat');
+    Route::get('/dashboard', [PasienDashboardController::class, 'index'])->name('dashboard');
+    Route::get('/daftar-antrean', [PasienQueueController::class, 'create'])->name('daftar-antrean');
+    Route::post('/daftar-antrean', [PasienQueueController::class, 'store'])->name('daftar-antrean.store');
+    Route::get('/antrean/{token}', [PasienQueueController::class, 'show'])->name('antrean.show');
+    Route::put('/antrean/{queue}/keluhan', [PasienQueueController::class, 'updateComplaint'])->name('antrean.keluhan');
+    Route::post('/antrean/{queue}/batal', [PasienQueueController::class, 'cancel'])->name('antrean.batal');
+    Route::get('/riwayat', [PasienHistoryController::class, 'index'])->name('riwayat');
 });
 
 // Portal Dokter
