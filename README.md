@@ -1,58 +1,186 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Antrean Klinik Online (`db_rumah_sakti_R4`)
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+Aplikasi web manajemen antrean dan layanan klinik berbasis **Laravel 13** (PHP `^8.3`) dengan database **MySQL** (`db_rumah_sakti_R4`). Sistem ini menghubungkan pasien, dokter, dan admin klinik dalam satu alur terintegrasi mulai dari pendaftaran antrean online, pemantauan ruang tunggu, pemeriksaan medis, hingga pengelolaan resep dan stok obat.
 
-## About Laravel
+---
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+## Daftar Fitur
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+### Halaman Publik
+- **Beranda (`/`):** Informasi layanan klinik, daftar poliklinik, dan ringkasan jadwal dokter.
+- **Edukasi Kesehatan (`/edukasi`, `/edukasi/{slug}`):** Artikel edukasi kesehatan berdasarkan kategori.
+- **Ruang Tunggu (`/ruang-tunggu`, `/ruang-tunggu/status`):** Display status antrean yang sedang dipanggil secara real-time/polling.
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+### Autentikasi & Profil
+- **Login & Registrasi (`/login`, `/register`):** Autentikasi multi-role (`pasien`, `dokter`, `admin`) dengan pembatasan percobaan login (`throttle:5,1`).
+- **Profil Pengguna (`/profil`):** Pengaturan data profil, foto profil, dan ubah password untuk semua peran yang sudah login.
 
-## Learning Laravel
+### Portal Pasien (`/pasien/*`)
+- **Dashboard:** Ringkasan status antrean aktif dan informasi kunjungan pasien.
+- **Daftar Antrean Online:** Pendaftaran antrean berdasarkan poliklinik/jadwal dokter serta pencatatan keluhan awal.
+- **Tiket & Detail Antrean:** Pemantauan status antrean via token, pembaruan keluhan, dan pembatalan antrean.
+- **Riwayat Kunjungan:** Melihat riwayat antrean, hasil pemeriksaan, dan resep sebelumnya.
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+### Portal Dokter (`/dokter/*`)
+- **Dashboard Dokter:** Daftar antrean pasien pada jadwal praktik dokter yang bersangkutan.
+- **Kontrol Antrean:** Verifikasi, panggil, lewati, dan selesaikan antrean pasien.
+- **Pemeriksaan Medis:** Pencatatan hasil pemeriksaan, diagnosis, catatan medis, dan pembuatan resep.
 
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+### Portal Admin (`/admin/*`)
+- **Dashboard Admin:** Ringkasan operasional klinik harian.
+- **Manajemen Antrean & Loket:** Pendaftaran pasien walk-in (loket) dan pembaruan status antrean.
+- **Kelola Master Data:** CRUD data poliklinik, dokter (termasuk toggle status aktif), dan jadwal praktik dokter.
+- **Farmasi & Inventori Obat:** CRUD data obat, penyesuaian stok (`stock_movements`), dan penyerahan resep (`dispense`).
+- **CMS Edukasi:** CRUD artikel edukasi kesehatan.
 
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
+---
 
-## Agentic Development
+## Cara Setup Lokal & Railway
 
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
+### Prasyarat
+- PHP `^8.3` dengan ekstensi MySQL (`pdo_mysql`)
+- Composer
+- Node.js & NPM
+- Kredensial database MySQL Railway (`db_rumah_sakti_R4`) atau MySQL lokal
 
-```bash
-composer require laravel/boost --dev
+### Langkah Instalasi
 
-php artisan boost:install
-```
+1. **Clone repositori & masuk ke direktori proyek**
+   ```bash
+   git clone <url-repositori>
+   cd Antrean-Klinik-Online
+   ```
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
+2. **Install dependensi PHP dan frontend**
+   ```bash
+   composer install
+   npm install
+   npm run build
+   ```
 
-## Contributing
+3. **Salin file environment & generate application key**
+   ```bash
+   cp .env.example .env
+   php artisan key:generate
+   ```
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+4. **Konfigurasi koneksi database (Railway / Lokal) di `.env`**
+   Isi variabel berikut sesuai kredensial database MySQL Railway yang dibagikan tim (atau konfigurasi MySQL lokal Anda):
+   ```env
+   APP_URL=http://localhost:8000
 
-## Code of Conduct
+   DB_CONNECTION=mysql
+   DB_HOST=<host-publik-railway>
+   DB_PORT=<port-publik-railway>
+   DB_DATABASE=db_rumah_sakti_R4
+   DB_USERNAME=<username>
+   DB_PASSWORD=<password>
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+   SESSION_DRIVER=file
+   ```
+   > **Penting:** Pastikan `SESSION_DRIVER=file` digunakan di `.env` karena skema `db_rumah_sakti_R4` terdiri dari 16 tabel domain klinik dan tidak menggunakan tabel `sessions` bawaan Laravel.
 
-## Security Vulnerabilities
+5. **Migrasi & Seeder (jika setup di database lokal baru)**
+   ```bash
+   php artisan migrate --seed
+   ```
+   > **Peringatan untuk DB Railway bersama:** Jangan jalankan `php artisan migrate:fresh` ke database bersama agar data dan tabel tim tidak terhapus. Lihat detail aturan di [database/DATABASE.md](./database/DATABASE.md).
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+6. **Jalankan server pengembangan**
+   ```bash
+   php artisan serve
+   ```
+   Atau jalankan mode dev lengkap:
+   ```bash
+   composer run dev
+   ```
 
-## License
+---
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+## Akun Demo (Seeder)
+
+Semua akun demo di bawah dibuat oleh [`Database\Seeders\UserSeeder`](./database/seeders/UserSeeder.php) dengan password default: **`password123`**.
+
+| Peran | Nama | Email | Password |
+| :--- | :--- | :--- | :--- |
+| **Admin** | Admin Klinik | `admin@klinik.test` | `password123` |
+| **Dokter** | dr. Andi Pratama | `andi.dokter@klinik.test` | `password123` |
+| **Dokter** | drg. Sinta Lestari | `sinta.dokter@klinik.test` | `password123` |
+| **Dokter** | dr. Budi Santoso, Sp.A | `budi.dokter@klinik.test` | `password123` |
+| **Pasien** | Rina Kartika | `rina.pasien@klinik.test` | `password123` |
+| **Pasien** | Dimas Saputra | `dimas.pasien@klinik.test` | `password123` |
+
+---
+
+## Daftar Route
+
+Seluruh route web didefinisikan pada [`routes/web.php`](./routes/web.php):
+
+### Publik & Autentikasi
+| Method | URI | Nama Route | Middleware | Keterangan |
+| :--- | :--- | :--- | :--- | :--- |
+| `GET` | `/` | `home` | - | Halaman utama |
+| `GET` | `/edukasi` | `edukasi` | - | Daftar artikel edukasi |
+| `GET` | `/edukasi/{slug}` | `edukasi.show` | - | Detail artikel edukasi |
+| `GET` | `/ruang-tunggu` | `ruang-tunggu` | - | Halaman display ruang tunggu |
+| `GET` | `/ruang-tunggu/status` | `ruang-tunggu.status` | - | Endpoint status antrean ruang tunggu |
+| `GET` | `/login` | `login` | `guest` | Form login |
+| `POST` | `/login` | `login.store` | `guest`, `throttle:5,1` | Proses login |
+| `GET` | `/register` | `register` | `guest` | Form registrasi pasien |
+| `POST` | `/register` | `register.store` | `guest` | Proses registrasi |
+| `POST` | `/logout` | `logout` | `auth` | Proses logout |
+| `GET` | `/profil` | `profil` | `auth` | Halaman profil bersama |
+| `PUT` | `/profil` | `profil.update` | `auth` | Perbarui data profil |
+| `POST` | `/profil/foto` | `profil.photo` | `auth` | Perbarui foto profil |
+| `PUT` | `/profil/password` | `profil.password` | `auth` | Ubah password |
+
+### Portal Pasien (`auth`, `role:pasien`)
+| Method | URI | Nama Route | Keterangan |
+| :--- | :--- | :--- | :--- |
+| `GET` | `/pasien/dashboard` | `pasien.dashboard` | Dashboard pasien |
+| `GET` | `/pasien/daftar-antrean` | `pasien.daftar-antrean` | Form daftar antrean |
+| `POST` | `/pasien/daftar-antrean` | `pasien.daftar-antrean.store` | Simpan pendaftaran antrean |
+| `GET` | `/pasien/antrean/{token}` | `pasien.antrean.show` | Detail antrean berdasarkan token |
+| `PUT` | `/pasien/antrean/{queue}/keluhan` | `pasien.antrean.keluhan` | Ubah keluhan antrean |
+| `POST` | `/pasien/antrean/{queue}/batal` | `pasien.antrean.batal` | Batalkan antrean |
+| `GET` | `/pasien/riwayat` | `pasien.riwayat` | Riwayat kunjungan & rekam medis |
+
+### Portal Dokter (`auth`, `role:dokter`)
+| Method | URI | Nama Route | Keterangan |
+| :--- | :--- | :--- | :--- |
+| `GET` | `/dokter/dashboard` | `dokter.dashboard` | Dashboard dokter |
+| `POST` | `/dokter/antrean/{queue}/verifikasi` | `dokter.antrean.verifikasi` | Verifikasi antrean |
+| `POST` | `/dokter/antrean/{queue}/panggil` | `dokter.antrean.panggil` | Panggil pasien |
+| `POST` | `/dokter/antrean/{queue}/lewati` | `dokter.antrean.lewati` | Lewati antrean |
+| `POST` | `/dokter/antrean/{queue}/selesai` | `dokter.antrean.selesai` | Tandai antrean selesai |
+| `GET` | `/dokter/pemeriksaan` | `dokter.pemeriksaan` | Daftar antrean pemeriksaan |
+| `GET` | `/dokter/pemeriksaan/{queue}` | `dokter.pemeriksaan.show` | Form pemeriksaan pasien |
+| `POST` | `/dokter/pemeriksaan/{queue}` | `dokter.pemeriksaan.store` | Simpan rekam medis & resep |
+
+### Portal Admin (`auth`, `role:admin`)
+| Method | URI | Nama Route | Keterangan |
+| :--- | :--- | :--- | :--- |
+| `GET` | `/admin/dashboard` | `admin.dashboard` | Dashboard admin |
+| `GET` | `/admin/antrean` | `admin.antrean` | Kelola antrean klinik |
+| `POST` | `/admin/antrean/loket` | `admin.antrean.loket` | Pendaftaran antrean walk-in |
+| `PATCH` | `/admin/antrean/{queue}/status` | `admin.antrean.status` | Update status antrean |
+| `GET` | `/admin/kelola-data` | `admin.kelola-data` | Halaman master data |
+| `POST` | `/admin/poliklinik` | `admin.poliklinik.store` | Tambah poliklinik |
+| `PUT` | `/admin/poliklinik/{polyclinic}` | `admin.poliklinik.update` | Ubah poliklinik |
+| `DELETE` | `/admin/poliklinik/{polyclinic}` | `admin.poliklinik.destroy` | Hapus poliklinik |
+| `POST` | `/admin/dokter` | `admin.dokter.store` | Tambah dokter |
+| `PUT` | `/admin/dokter/{doctor}` | `admin.dokter.update` | Ubah data dokter |
+| `PATCH` | `/admin/dokter/{doctor}/toggle-active` | `admin.dokter.toggle` | Aktif/nonaktifkan dokter |
+| `POST` | `/admin/jadwal` | `admin.jadwal.store` | Tambah jadwal praktik |
+| `PUT` | `/admin/jadwal/{schedule}` | `admin.jadwal.update` | Ubah jadwal praktik |
+| `DELETE` | `/admin/jadwal/{schedule}` | `admin.jadwal.destroy` | Hapus jadwal praktik |
+| `GET` | `/admin/inventory` | `admin.inventory` | Halaman inventori obat & resep |
+| `POST` | `/admin/obat` | `admin.obat.store` | Tambah obat |
+| `PUT` | `/admin/obat/{medicine}` | `admin.obat.update` | Ubah data obat |
+| `POST` | `/admin/obat/{medicine}/stok` | `admin.obat.stok` | Penyesuaian stok obat |
+| `DELETE` | `/admin/obat/{medicine}` | `admin.obat.destroy` | Hapus obat |
+| `POST` | `/admin/resep/{prescription}/serahkan` | `admin.resep.serahkan` | Serahkan resep ke pasien |
+| `GET` | `/admin/edukasi` | `admin.edukasi` | Kelola artikel edukasi |
+| `POST` | `/admin/edukasi` | `admin.edukasi.store` | Tambah artikel edukasi |
+| `PUT` | `/admin/edukasi/{article}` | `admin.edukasi.update` | Ubah artikel edukasi |
+| `DELETE` | `/admin/edukasi/{article}` | `admin.edukasi.destroy` | Hapus artikel edukasi |
