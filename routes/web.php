@@ -10,6 +10,14 @@ use App\Http\Controllers\Pasien\QueueController as PasienQueueController;
 use App\Http\Controllers\Dokter\DashboardController as DokterDashboardController;
 use App\Http\Controllers\Dokter\ExaminationController as DokterExaminationController;
 use App\Http\Controllers\Dokter\VerificationController as DokterVerificationController;
+use App\Http\Controllers\Admin\ArticleController as AdminArticleController;
+use App\Http\Controllers\Admin\DashboardController as AdminDashboardController;
+use App\Http\Controllers\Admin\DoctorController as AdminDoctorController;
+use App\Http\Controllers\Admin\MedicineController as AdminMedicineController;
+use App\Http\Controllers\Admin\PolyclinicController as AdminPolyclinicController;
+use App\Http\Controllers\Admin\PrescriptionController as AdminPrescriptionController;
+use App\Http\Controllers\Admin\QueueController as AdminQueueController;
+use App\Http\Controllers\Admin\ScheduleController as AdminScheduleController;
 
 // Public & Informasi Umum
 Route::get('/', [PublicController::class, 'home'])->name('home');
@@ -60,9 +68,38 @@ Route::middleware(['auth', 'role:dokter'])->prefix('dokter')->name('dokter.')->g
 
 // Portal Admin
 Route::middleware(['auth', 'role:admin'])->prefix('admin')->name('admin.')->group(function () {
-    Route::view('/dashboard', 'admin.dashboard')->name('dashboard');
-    Route::view('/antrean', 'admin.antrean')->name('antrean');
-    Route::view('/kelola-data', 'admin.kelola-data')->name('kelola-data');
-    Route::view('/inventory', 'admin.inventory')->name('inventory');
-    Route::view('/edukasi', 'admin.edukasi')->name('edukasi');
+    Route::get('/dashboard', [AdminDashboardController::class, 'index'])->name('dashboard');
+
+    // Antrean & Pendaftaran Loket
+    Route::get('/antrean', [AdminQueueController::class, 'index'])->name('antrean');
+    Route::post('/antrean/loket', [AdminQueueController::class, 'storeWalkIn'])->name('antrean.loket');
+    Route::patch('/antrean/{queue}/status', [AdminQueueController::class, 'updateStatus'])->name('antrean.status');
+
+    // Master Data (Poliklinik, Dokter, Jadwal)
+    Route::get('/kelola-data', [AdminPolyclinicController::class, 'index'])->name('kelola-data');
+    Route::post('/poliklinik', [AdminPolyclinicController::class, 'store'])->name('poliklinik.store');
+    Route::put('/poliklinik/{polyclinic}', [AdminPolyclinicController::class, 'update'])->name('poliklinik.update');
+    Route::delete('/poliklinik/{polyclinic}', [AdminPolyclinicController::class, 'destroy'])->name('poliklinik.destroy');
+
+    Route::post('/dokter', [AdminDoctorController::class, 'store'])->name('dokter.store');
+    Route::put('/dokter/{doctor}', [AdminDoctorController::class, 'update'])->name('dokter.update');
+    Route::patch('/dokter/{doctor}/toggle-active', [AdminDoctorController::class, 'toggleActive'])->name('dokter.toggle');
+
+    Route::post('/jadwal', [AdminScheduleController::class, 'store'])->name('jadwal.store');
+    Route::put('/jadwal/{schedule}', [AdminScheduleController::class, 'update'])->name('jadwal.update');
+    Route::delete('/jadwal/{schedule}', [AdminScheduleController::class, 'destroy'])->name('jadwal.destroy');
+
+    // Farmasi & Inventori Obat
+    Route::get('/inventory', [AdminMedicineController::class, 'index'])->name('inventory');
+    Route::post('/obat', [AdminMedicineController::class, 'store'])->name('obat.store');
+    Route::put('/obat/{medicine}', [AdminMedicineController::class, 'update'])->name('obat.update');
+    Route::post('/obat/{medicine}/stok', [AdminMedicineController::class, 'adjustStock'])->name('obat.stok');
+    Route::delete('/obat/{medicine}', [AdminMedicineController::class, 'destroy'])->name('obat.destroy');
+    Route::post('/resep/{prescription}/serahkan', [AdminPrescriptionController::class, 'dispense'])->name('resep.serahkan');
+
+    // Edukasi CMS
+    Route::get('/edukasi', [AdminArticleController::class, 'index'])->name('edukasi');
+    Route::post('/edukasi', [AdminArticleController::class, 'store'])->name('edukasi.store');
+    Route::put('/edukasi/{article}', [AdminArticleController::class, 'update'])->name('edukasi.update');
+    Route::delete('/edukasi/{article}', [AdminArticleController::class, 'destroy'])->name('edukasi.destroy');
 });
