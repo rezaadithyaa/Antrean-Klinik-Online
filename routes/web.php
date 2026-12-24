@@ -2,11 +2,15 @@
 
 use App\Http\Controllers\AuthController;
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\ProfileController;
+use App\Http\Controllers\PublicController;
 
 // Public & Informasi Umum
-Route::view('/', 'public.home')->name('home');
-Route::view('/edukasi', 'public.edukasi')->name('edukasi');
-Route::view('/ruang-tunggu', 'public.ruang-tunggu')->name('ruang-tunggu');
+Route::get('/', [PublicController::class, 'home'])->name('home');
+Route::get('/edukasi', [PublicController::class, 'edukasi'])->name('edukasi');
+Route::get('/edukasi/{slug}', [PublicController::class, 'edukasiDetail'])->name('edukasi.show');
+Route::get('/ruang-tunggu', [PublicController::class, 'ruangTunggu'])->name('ruang-tunggu');
+Route::get('/ruang-tunggu/status', [PublicController::class, 'ruangTungguStatus'])->name('ruang-tunggu.status');
 
 // Autentikasi (Guest)
 Route::middleware('guest')->group(function () {
@@ -19,7 +23,10 @@ Route::middleware('guest')->group(function () {
 // Logout & Profil Bersama (Semua Peran yang Sudah Login)
 Route::middleware('auth')->group(function () {
     Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
-    Route::view('/profil', 'shared.profil')->name('profil');
+    Route::get('/profil', [ProfileController::class, 'show'])->name('profil');
+    Route::put('/profil', [ProfileController::class, 'update'])->name('profil.update');
+    Route::post('/profil/foto', [ProfileController::class, 'updatePhoto'])->name('profil.photo');
+    Route::put('/profil/password', [ProfileController::class, 'updatePassword'])->name('profil.password');
 });
 
 // Portal Pasien
