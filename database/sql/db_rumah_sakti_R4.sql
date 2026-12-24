@@ -4,7 +4,7 @@ CREATE DATABASE IF NOT EXISTS db_rumah_sakti_R4
 
 USE db_rumah_sakti_R4;
 
-1. users
+--1. users
 CREATE TABLE IF NOT EXISTS users (
     id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
     name VARCHAR(100) NOT NULL,
@@ -19,7 +19,7 @@ CREATE TABLE IF NOT EXISTS users (
     UNIQUE KEY uq_users_email (email)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
-2. patients
+--2. patients
 CREATE TABLE IF NOT EXISTS patients (
     id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
     user_id BIGINT UNSIGNED NULL,
@@ -36,7 +36,7 @@ CREATE TABLE IF NOT EXISTS patients (
     CONSTRAINT fk_patients_user FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
-3. polyclinics
+--3. polyclinics
 CREATE TABLE IF NOT EXISTS polyclinics (
     id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
     name VARCHAR(100) NOT NULL,
@@ -46,7 +46,7 @@ CREATE TABLE IF NOT EXISTS polyclinics (
     UNIQUE KEY uq_polyclinics_code (code)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
-4. doctors
+--4. doctors
 CREATE TABLE IF NOT EXISTS doctors (
     id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
     user_id BIGINT UNSIGNED NOT NULL,
@@ -58,7 +58,7 @@ CREATE TABLE IF NOT EXISTS doctors (
     CONSTRAINT fk_doctors_polyclinic FOREIGN KEY (polyclinic_id) REFERENCES polyclinics(id) ON DELETE RESTRICT
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
-5. schedules
+--5. schedules
 CREATE TABLE IF NOT EXISTS schedules (
     id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
     doctor_id BIGINT UNSIGNED NOT NULL,
@@ -71,7 +71,7 @@ CREATE TABLE IF NOT EXISTS schedules (
     CONSTRAINT fk_schedules_doctor FOREIGN KEY (doctor_id) REFERENCES doctors(id) ON DELETE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
-6. queues
+--6. queues
 CREATE TABLE IF NOT EXISTS queues (
     id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
     patient_id BIGINT UNSIGNED NOT NULL,
@@ -100,7 +100,7 @@ CREATE TABLE IF NOT EXISTS queues (
     CONSTRAINT fk_queues_schedule FOREIGN KEY (schedule_id) REFERENCES schedules(id) ON DELETE RESTRICT
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
-7. complaints
+--7. complaints
 CREATE TABLE IF NOT EXISTS complaints (
     id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
     queue_id BIGINT UNSIGNED NOT NULL,
@@ -118,7 +118,7 @@ CREATE TABLE IF NOT EXISTS complaints (
     CONSTRAINT fk_complaints_queue FOREIGN KEY (queue_id) REFERENCES queues(id) ON DELETE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
-8. verifications
+--8. verifications
 CREATE TABLE IF NOT EXISTS verifications (
     id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
     queue_id BIGINT UNSIGNED NOT NULL,
@@ -131,7 +131,7 @@ CREATE TABLE IF NOT EXISTS verifications (
     CONSTRAINT fk_verifications_doctor FOREIGN KEY (doctor_id) REFERENCES doctors(id) ON DELETE RESTRICT
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
-9. medical_records
+--9. medical_records
 CREATE TABLE IF NOT EXISTS medical_records (
     id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
     queue_id BIGINT UNSIGNED NOT NULL,
@@ -146,7 +146,7 @@ CREATE TABLE IF NOT EXISTS medical_records (
     CONSTRAINT fk_medical_records_doctor FOREIGN KEY (doctor_id) REFERENCES doctors(id) ON DELETE RESTRICT
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
-10. prescriptions
+--10. prescriptions
 CREATE TABLE IF NOT EXISTS prescriptions (
     id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
     medical_record_id BIGINT UNSIGNED NOT NULL,
@@ -160,7 +160,7 @@ CREATE TABLE IF NOT EXISTS prescriptions (
     CONSTRAINT fk_prescriptions_dispensed_by FOREIGN KEY (dispensed_by) REFERENCES users(id) ON DELETE SET NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
-11. medicines
+--11. medicines
 CREATE TABLE IF NOT EXISTS medicines (
     id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
     name VARCHAR(150) NOT NULL,
@@ -172,7 +172,7 @@ CREATE TABLE IF NOT EXISTS medicines (
     updated_at TIMESTAMP NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
-12. prescription_items
+--12. prescription_items
 CREATE TABLE IF NOT EXISTS prescription_items (
     id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
     prescription_id BIGINT UNSIGNED NOT NULL,
@@ -185,7 +185,7 @@ CREATE TABLE IF NOT EXISTS prescription_items (
     CONSTRAINT fk_prescription_items_medicine FOREIGN KEY (medicine_id) REFERENCES medicines(id) ON DELETE RESTRICT
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
-13. stock_movements
+--13. stock_movements
 CREATE TABLE IF NOT EXISTS stock_movements (
     id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
     medicine_id BIGINT UNSIGNED NOT NULL,
@@ -199,7 +199,7 @@ CREATE TABLE IF NOT EXISTS stock_movements (
     CONSTRAINT fk_stock_movements_user FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE RESTRICT
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
-14. article_categories
+--14. article_categories
 CREATE TABLE IF NOT EXISTS article_categories (
     id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
     name VARCHAR(100) NOT NULL,
@@ -209,7 +209,7 @@ CREATE TABLE IF NOT EXISTS article_categories (
     UNIQUE KEY uq_article_categories_slug (slug)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
-15. articles
+--15. articles
 CREATE TABLE IF NOT EXISTS articles (
     id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
     category_id BIGINT UNSIGNED NOT NULL,
@@ -226,7 +226,7 @@ CREATE TABLE IF NOT EXISTS articles (
     CONSTRAINT fk_articles_author FOREIGN KEY (author_id) REFERENCES users(id) ON DELETE RESTRICT
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
-16. access_logs
+--16. access_logs
 CREATE TABLE IF NOT EXISTS access_logs (
     id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
     user_id BIGINT UNSIGNED NOT NULL,
