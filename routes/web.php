@@ -7,6 +7,9 @@ use App\Http\Controllers\PublicController;
 use App\Http\Controllers\Pasien\DashboardController as PasienDashboardController;
 use App\Http\Controllers\Pasien\HistoryController as PasienHistoryController;
 use App\Http\Controllers\Pasien\QueueController as PasienQueueController;
+use App\Http\Controllers\Dokter\DashboardController as DokterDashboardController;
+use App\Http\Controllers\Dokter\ExaminationController as DokterExaminationController;
+use App\Http\Controllers\Dokter\VerificationController as DokterVerificationController;
 
 // Public & Informasi Umum
 Route::get('/', [PublicController::class, 'home'])->name('home');
@@ -45,8 +48,14 @@ Route::middleware(['auth', 'role:pasien'])->prefix('pasien')->name('pasien.')->g
 
 // Portal Dokter
 Route::middleware(['auth', 'role:dokter'])->prefix('dokter')->name('dokter.')->group(function () {
-    Route::view('/dashboard', 'dokter.dashboard')->name('dashboard');
-    Route::view('/pemeriksaan', 'dokter.pemeriksaan')->name('pemeriksaan');
+    Route::get('/dashboard', [DokterDashboardController::class, 'index'])->name('dashboard');
+    Route::post('/antrean/{queue}/verifikasi', [DokterVerificationController::class, 'verify'])->name('antrean.verifikasi');
+    Route::post('/antrean/{queue}/panggil', [DokterVerificationController::class, 'call'])->name('antrean.panggil');
+    Route::post('/antrean/{queue}/lewati', [DokterVerificationController::class, 'skip'])->name('antrean.lewati');
+    Route::post('/antrean/{queue}/selesai', [DokterVerificationController::class, 'finish'])->name('antrean.selesai');
+    Route::get('/pemeriksaan', [DokterExaminationController::class, 'index'])->name('pemeriksaan');
+    Route::get('/pemeriksaan/{queue}', [DokterExaminationController::class, 'show'])->name('pemeriksaan.show');
+    Route::post('/pemeriksaan/{queue}', [DokterExaminationController::class, 'store'])->name('pemeriksaan.store');
 });
 
 // Portal Admin
