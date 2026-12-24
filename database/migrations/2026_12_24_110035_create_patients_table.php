@@ -13,6 +13,13 @@ return new class extends Migration
     {
         Schema::create('patients', function (Blueprint $table) {
             $table->id();
+            $table->foreignId('user_id')->nullable()->unique()->constrained('users')->cascadeOnDelete();
+            $table->char('nik', 16)->nullable()->unique();
+            $table->string('name', 100);
+            $table->date('birth_date')->nullable();
+            $table->enum('gender', ['L', 'P'])->nullable();
+            $table->string('phone', 20)->nullable();
+            $table->text('address')->nullable();
             $table->timestamps();
         });
     }
