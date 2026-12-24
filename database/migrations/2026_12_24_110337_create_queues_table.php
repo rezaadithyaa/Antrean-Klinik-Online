@@ -11,7 +11,7 @@ return new class extends Migration
      */
     public function up(): void
     {
-       Schema::create('queues', function (Blueprint $table) {
+        Schema::create('queues', function (Blueprint $table) {
             $table->id();
             $table->foreignId('patient_id')->constrained('patients')->cascadeOnDelete();
             $table->foreignId('schedule_id')->constrained('schedules')->restrictOnDelete();

@@ -2,6 +2,7 @@
 
 namespace Tests\Feature;
 
+use App\Models\Doctor;
 use App\Models\MedicalRecord;
 use App\Models\Medicine;
 use App\Models\Patient;
@@ -10,7 +11,6 @@ use App\Models\Prescription;
 use App\Models\PrescriptionItem;
 use App\Models\Queue;
 use App\Models\Schedule;
-use App\Models\Doctor;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Carbon;
