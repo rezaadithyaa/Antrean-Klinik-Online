@@ -7,17 +7,23 @@
             </div>
 
             <x-card>
-                <form id="login-form" class="space-y-4" novalidate>
-                    <x-input label="Email atau Nomor HP" name="identity" type="text" placeholder="nama@email.com atau 0812xxxxxxxx" required />
+                <form id="login-form" method="POST" action="{{ route('login.store') }}" class="space-y-4">
+                    @csrf
+
+                    <x-input label="Email atau Nomor HP" name="identity" type="text" :value="old('identity')" placeholder="nama@email.com atau 0812xxxxxxxx" required />
                     <x-input label="Kata Sandi" name="password" type="password" placeholder="Masukkan kata sandi" required />
 
-                    <div id="login-error" role="alert" class="hidden p-3 rounded-md bg-rose-50 border border-rose-300 text-xs font-medium text-rose-800">
-                        Mohon isi email atau nomor HP dan kata sandi Anda.
-                    </div>
+                    @if ($errors->any())
+                        <div role="alert" class="p-3 rounded-md bg-rose-50 border border-rose-300 text-xs font-medium text-rose-800 space-y-1">
+                            @foreach ($errors->all() as $error)
+                                <p>{{ $error }}</p>
+                            @endforeach
+                        </div>
+                    @endif
 
                     <div class="flex items-center justify-between text-xs">
                         <label for="remember" class="inline-flex items-center gap-2 text-slate-700 min-h-[36px]">
-                            <input id="remember" type="checkbox" class="rounded border-[#C8C1B4] text-primary-700">
+                            <input id="remember" name="remember" type="checkbox" value="1" @checked(old('remember')) class="rounded border-[#C8C1B4] text-primary-700">
                             <span>Ingat saya</span>
                         </label>
                         <button type="button" data-modal-open="modal-lupa-sandi" class="font-semibold text-primary-800 hover:underline min-h-[36px]">
@@ -29,7 +35,7 @@
                 </form>
 
                 <div class="mt-5 pt-5 border-t border-[#EAE5DC] text-center text-sm text-slate-700">
-                    Pasien baru? <a href="{{ url('/register') }}" class="font-semibold text-primary-800 hover:underline">Daftar akun pasien</a>
+                    Pasien baru? <a href="{{ route('register') }}" class="font-semibold text-primary-800 hover:underline">Daftar akun pasien</a>
                 </div>
             </x-card>
         </div>
@@ -43,20 +49,4 @@
             <x-button type="button" data-modal-close>Mengerti</x-button>
         </div>
     </x-modal>
-
-    <script>
-        document.getElementById('login-form').addEventListener('submit', function (e) {
-            e.preventDefault();
-            const id = document.getElementById('identity').value.trim();
-            const pw = document.getElementById('password').value.trim();
-            const err = document.getElementById('login-error');
-
-            if (!id || !pw) {
-                err.classList.remove('hidden');
-                return;
-            }
-            err.classList.add('hidden');
-            window.location.href = '{{ url('/pasien/dashboard') }}';
-        });
-    </script>
 </x-layouts.app>

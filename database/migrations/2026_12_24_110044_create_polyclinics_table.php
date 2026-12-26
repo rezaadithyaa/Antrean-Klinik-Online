@@ -13,6 +13,8 @@ return new class extends Migration
     {
         Schema::create('polyclinics', function (Blueprint $table) {
             $table->id();
+            $table->string('name', 100);
+            $table->string('code', 5)->unique();
             $table->timestamps();
         });
     }

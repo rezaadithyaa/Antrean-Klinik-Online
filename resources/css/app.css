@@ -35,6 +35,13 @@
         font-family: var(--font-sans);
         color: var(--color-ink);
         background-color: #FFFFFF;
+        scrollbar-width: none;
+        -ms-overflow-style: none;
+    }
+
+    html::-webkit-scrollbar,
+    body::-webkit-scrollbar {
+        display: none;
     }
 
     h1, h2, h3, h4, .font-display {
@@ -94,6 +101,7 @@
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 1rem;
+    padding-right: 1rem;
     flex: 0 0 50%;
 }
 
@@ -107,6 +115,50 @@
 }
 
 @keyframes queue-marquee-left {
+    to { transform: translateX(-50%); }
+}
+
+/* Doctor cards continuous left-scrolling marquee */
+.doctor-marquee {
+    min-width: 0;
+    overflow: hidden;
+}
+
+.doctor-marquee__track {
+    display: flex;
+    width: max-content;
+    animation: doctor-marquee-left 38s linear infinite;
+}
+
+.doctor-marquee__group {
+    display: flex;
+    gap: 1rem;
+    padding-right: 1rem;
+    flex-shrink: 0;
+}
+
+.doctor-marquee:hover .doctor-marquee__track,
+.doctor-marquee:focus-within .doctor-marquee__track {
+    animation-play-state: paused;
+}
+
+.doctor-marquee.is-searching .doctor-marquee__track {
+    width: 100%;
+    animation: none;
+    flex-wrap: wrap;
+}
+
+.doctor-marquee.is-searching .doctor-marquee__group--clone {
+    display: none;
+}
+
+.doctor-marquee.is-searching .doctor-marquee__group {
+    width: 100%;
+    flex-wrap: wrap;
+    padding-right: 0;
+}
+
+@keyframes doctor-marquee-left {
     to { transform: translateX(-50%); }
 }
 

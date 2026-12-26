@@ -55,11 +55,33 @@
                     @endforeach
                 </nav>
 
-                @if($role === 'guest')
-                    <a href="{{ url('/login') }}"
+                @if($role === 'guest' && !auth()->check())
+                    <a href="{{ route('login') }}"
                        class="px-5 min-h-[40px] inline-flex items-center justify-center rounded-lg text-sm font-semibold bg-primary-700 text-white hover:bg-primary-800 transition-colors">
                         Masuk
                     </a>
+                @elseif($role === 'guest' && auth()->check())
+                    @php
+                        $authUser = auth()->user();
+                        $dashboardUrl = match ($authUser->role) {
+                            'admin' => route('admin.dashboard'),
+                            'dokter' => route('dokter.dashboard'),
+                            default => route('pasien.dashboard'),
+                        };
+                    @endphp
+                    <div class="flex items-center gap-2">
+                        <a href="{{ $dashboardUrl }}"
+                           class="px-4 min-h-[40px] inline-flex items-center justify-center rounded-lg text-sm font-semibold bg-primary-700 text-white hover:bg-primary-800 transition-colors">
+                            Dashboard
+                        </a>
+                        <form method="POST" action="{{ route('logout') }}">
+                            @csrf
+                            <button type="submit"
+                                    class="px-4 min-h-[40px] inline-flex items-center justify-center rounded-lg text-sm font-semibold border border-[#D4CEC2] text-slate-700 hover:bg-stone-soft hover:text-ink transition-colors">
+                                Keluar
+                            </button>
+                        </form>
+                    </div>
                 @else
                     <div class="relative">
                         <button type="button" data-dropdown-toggle="user-profile-menu" aria-expanded="false"
@@ -76,7 +98,10 @@
                         <div id="user-profile-menu" data-dropdown-menu class="hidden absolute right-0 mt-2 w-56 bg-white rounded-lg shadow-lg border border-[#DDD6CA] py-1.5 z-50">
                             <a href="{{ url('/profil?role=' . $role) }}" class="block px-4 py-2.5 text-sm text-ink hover:bg-stone-soft">Profil &amp; Kata Sandi</a>
                             <a href="{{ url('/') }}" class="block px-4 py-2.5 text-sm text-ink hover:bg-stone-soft">Beranda Publik</a>
-                            <a href="{{ url('/login') }}" class="block px-4 py-2.5 text-sm text-accent-700 font-semibold hover:bg-accent-50">Keluar</a>
+                            <form method="POST" action="{{ route('logout') }}">
+                                @csrf
+                                <button type="submit" class="w-full text-left block px-4 py-2.5 text-sm text-accent-700 font-semibold hover:bg-accent-50">Keluar</button>
+                            </form>
                         </div>
                     </div>
                 @endif
@@ -106,11 +131,20 @@
         @endforeach
 
         <div class="pt-3 border-t border-[#E6E1D6] flex gap-2">
-            @if($role === 'guest')
-                <a href="{{ url('/login') }}" class="flex-1 min-h-[44px] inline-flex items-center justify-center rounded-lg text-sm font-semibold bg-primary-700 text-white">Masuk</a>
+            @if($role === 'guest' && !auth()->check())
+                <a href="{{ route('login') }}" class="flex-1 min-h-[44px] inline-flex items-center justify-center rounded-lg text-sm font-semibold bg-primary-700 text-white">Masuk</a>
+            @elseif($role === 'guest' && auth()->check())
+                <a href="{{ $dashboardUrl }}" class="flex-1 min-h-[44px] inline-flex items-center justify-center rounded-lg text-sm font-semibold bg-primary-700 text-white">Dashboard</a>
+                <form method="POST" action="{{ route('logout') }}" class="flex-1">
+                    @csrf
+                    <button type="submit" class="w-full min-h-[44px] inline-flex items-center justify-center rounded-lg text-sm font-semibold bg-accent-600 text-white">Keluar</button>
+                </form>
             @else
                 <a href="{{ url('/profil?role=' . $role) }}" class="flex-1 min-h-[44px] inline-flex items-center justify-center rounded-lg text-sm font-semibold border border-[#C8C1B4] text-ink bg-white">Profil</a>
-                <a href="{{ url('/login') }}" class="flex-1 min-h-[44px] inline-flex items-center justify-center rounded-lg text-sm font-semibold bg-accent-600 text-white">Keluar</a>
+                <form method="POST" action="{{ route('logout') }}" class="flex-1">
+                    @csrf
+                    <button type="submit" class="w-full min-h-[44px] inline-flex items-center justify-center rounded-lg text-sm font-semibold bg-accent-600 text-white">Keluar</button>
+                </form>
             @endif
         </div>
     </div>

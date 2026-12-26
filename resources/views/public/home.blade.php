@@ -1,5 +1,5 @@
 <x-layouts.app title="Beranda" role="guest">
-    {{-- 1. Crisp White-to-Mint Mist Hero (R-01: subtle gradient separates hero hierarchy from content bands) --}}
+    {{-- 1. Crisp White-to-Mint Mist Hero --}}
     <section class="bg-gradient-to-b from-primary-50/70 via-white to-white border-b border-slate-200">
         <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24 lg:py-28 text-center">
             <h1 class="font-display text-4xl sm:text-5xl lg:text-6xl font-extrabold text-ink leading-[1.08] tracking-tight max-w-3xl mx-auto">
@@ -75,8 +75,78 @@
         </div>
     </section>
 
-    {{-- 3. Interactive Split Poli Explorer --}}
-    <section id="layanan" class="py-16 sm:py-20 bg-paper border-b border-[#E6E1D6]">
+    {{-- 2.5. Profil Rumah Sakit (Abu lembut) --}}
+    <section id="profil-klinik" class="scroll-mt-16 py-16 sm:py-20 bg-stone-soft border-b border-[#E6E1D6]">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+            {{-- Kiri: Gambar Rumah Sakit --}}
+            <div class="lg:col-span-6">
+                <div class="overflow-hidden rounded-2xl border border-[#DDD6CA] bg-white shadow-sm">
+                    <img src="{{ asset('images/rumah-sakti-r4.jpg') }}"
+                         alt="Gedung Klinik Rumah Sakti R4"
+                         class="w-full aspect-[4/3] object-cover" />
+                </div>
+
+                <div class="mt-4 grid grid-cols-3 gap-3">
+                    <div class="p-4 rounded-xl bg-primary-900 text-white text-center">
+                        <div class="font-display text-2xl sm:text-3xl font-extrabold tabular-nums">{{ $stats['polyclinics'] ?? $polyclinics->count() }}</div>
+                        <div class="text-[11px] font-medium text-primary-100 mt-0.5">Poliklinik Aktif</div>
+                    </div>
+                    <div class="p-4 rounded-xl bg-white border border-[#DDD6CA] text-center">
+                        <div class="font-display text-2xl sm:text-3xl font-extrabold text-primary-800 tabular-nums">{{ $stats['doctors'] ?? 0 }}</div>
+                        <div class="text-[11px] font-medium text-slate-600 mt-0.5">Dokter Bertugas</div>
+                    </div>
+                    <div class="p-4 rounded-xl bg-white border border-[#DDD6CA] text-center">
+                        <div class="font-display text-2xl sm:text-3xl font-extrabold text-primary-800 tabular-nums">{{ $stats['today_queues'] ?? 0 }}</div>
+                        <div class="text-[11px] font-medium text-slate-600 mt-0.5">Antrean Hari Ini</div>
+                    </div>
+                </div>
+            </div>
+
+            {{-- Kanan: Penjelasan Profil Rumah Sakit --}}
+            <div class="lg:col-span-6 space-y-5">
+                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white border border-primary-200 text-xs font-semibold text-primary-800">
+                    Profil Rumah Sakit
+                </div>
+                <h2 class="font-display text-3xl sm:text-4xl font-bold text-ink leading-tight">
+                    Mengenal Klinik Rumah Sakti R4
+                </h2>
+                <p class="text-base text-slate-700 leading-relaxed">
+                    Klinik Rumah Sakti R4 hadir untuk memberikan pelayanan kesehatan rawat jalan yang cepat, tertib, dan berfokus pada keselamatan pasien. Melalui sistem antrean online terintegrasi, setiap keluhan awal pasien ditinjau terlebih dahulu oleh dokter sebelum nomor antrean diterbitkan agar kasus darurat dapat segera diarahkan ke IGD.
+                </p>
+
+                <ul class="space-y-2.5 text-sm text-slate-700">
+                    <li class="flex items-start gap-2.5">
+                        <span class="mt-2 w-1.5 h-1.5 rounded-full bg-primary-700 shrink-0"></span>
+                        <span>Verifikasi keluhan awal langsung oleh dokter jaga sebelum nomor antrean diterbitkan.</span>
+                    </li>
+                    <li class="flex items-start gap-2.5">
+                        <span class="mt-2 w-1.5 h-1.5 rounded-full bg-primary-700 shrink-0"></span>
+                        <span>Rekam medis dan resep farmasi terhubung dalam satu sistem layanan klinik.</span>
+                    </li>
+                    <li class="flex items-start gap-2.5">
+                        <span class="mt-2 w-1.5 h-1.5 rounded-full bg-primary-700 shrink-0"></span>
+                        <span>Pemantauan status panggilan secara langsung melalui layar ruang tunggu.</span>
+                    </li>
+                </ul>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
+                    <div class="p-4 rounded-xl bg-white border border-[#DDD6CA] space-y-1">
+                        <div class="text-xs font-semibold text-primary-700">Jam Operasional</div>
+                        <div class="text-sm font-bold text-ink">Senin – Sabtu, 08.00 – 18.00 WIB</div>
+                        <div class="text-xs text-slate-600">Sesuai jadwal dokter aktif</div>
+                    </div>
+                    <div class="p-4 rounded-xl bg-white border border-[#DDD6CA] space-y-1">
+                        <div class="text-xs font-semibold text-primary-700">Layanan &amp; Kontak</div>
+                        <div class="text-sm font-bold text-ink">(021) 555-0199</div>
+                        <div class="text-xs text-slate-600">Loket pendaftaran &amp; informasi</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    {{-- 3. Interactive Split Poli Explorer (Putih) --}}
+    <section id="layanan" class="scroll-mt-16 py-16 sm:py-20 bg-white border-b border-[#E6E1D6]">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
             <div class="max-w-2xl">
                 <h2 class="font-display text-3xl sm:text-4xl font-bold text-ink">Poli &amp; Layanan Klinik</h2>
@@ -146,9 +216,242 @@
         </div>
     </section>
 
-    {{-- 4. Jadwal Dokter --}}
-    <section id="jadwal-dokter" class="py-16 bg-white border-b border-[#E6E1D6]">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
+    {{-- 4. Profil Dokter (Carousel ala Hermina) & Jadwal Praktik (Abu lembut) --}}
+    <section id="jadwal-dokter" class="scroll-mt-16 py-16 bg-stone-soft border-b border-[#E6E1D6]">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-14">
+            {{-- 4a. Dokter-Dokter Klinik Rumah Sakti R4 (Kiri: Judul & Search, Kanan: Carousel 3 Kartu) --}}
+            @php
+                // 4 Anggota Kelompok masuk sebagai Dokter & tampil paling awal (urutan 1-4)
+                // Ubah name, nrp, specialty, dan photo (mis. asset('images/reza.png')) sesuai data asli
+                $doctorProfiles = [
+                    [
+                        'name' => 'Reza Adithya Wijaya',
+                        'nrp' => '152025054',
+                        'specialty' => 'Poli Umum',
+                        'clinic' => 'Klinik Rumah Sakti R4',
+                        'initials' => 'RA',
+                        'photo' => asset('images/reza.png'),
+                    ],
+                    [
+                        'name' => 'Nurizki',
+                        'nrp' => '152025035',
+                        'specialty' => 'Poli Gigi & Mulut',
+                        'clinic' => 'Klinik Rumah Sakti R4',
+                        'initials' => 'NU',
+                        'photo' => asset('images/nurizki.png'),
+                    ],
+                    [
+                        'name' => 'Rexa Nafis Pragata',
+                        'nrp' => '152025055',
+                        'specialty' => 'Poli Anak',
+                        'clinic' => 'Klinik Rumah Sakti R4',
+                        'initials' => 'RN',
+                        'photo' => asset('images/rexa.png'),
+                        'photo_class' => 'scale-[1.18] origin-bottom',
+                    ],
+                    [
+                        'name' => 'Rakan Danendra',
+                        'nrp' => 'NRP - Isi NRP',
+                        'specialty' => 'Penyakit Dalam',
+                        'clinic' => 'Klinik Rumah Sakti R4',
+                        'initials' => 'RD',
+                        'photo' => null,
+                    ],
+
+                    // 4 Dokter dari Data Dummy Jadwal
+                    [
+                        'name' => 'dr. Bagus Santoso',
+                        'specialty' => 'Poli Umum',
+                        'clinic' => 'Klinik Rumah Sakti R4',
+                        'initials' => 'BS',
+                        'photo' => asset('images/bagus.png'),
+                    ],
+                    [
+                        'name' => 'drg. Sari Wulandari',
+                        'specialty' => 'Poli Gigi',
+                        'clinic' => 'Klinik Rumah Sakti R4',
+                        'initials' => 'SW',
+                        'photo' => asset('images/sari.png'),
+                        'photo_class' => 'scale-[1.00] origin-bottom',
+                    ],
+                    [
+                        'name' => 'dr. Maya Putri, Sp.A',
+                        'specialty' => 'Poli Anak',
+                        'clinic' => 'Klinik Rumah Sakti R4',
+                        'initials' => 'MP',
+                        'photo' => asset('images/maya.png'),
+                        'photo_class' => 'scale-[1.00] origin-bottom',
+                    ],
+                    [
+                        'name' => 'dr. Nadira Kusuma, Sp.PD',
+                        'specialty' => 'Penyakit Dalam',
+                        'clinic' => 'Klinik Rumah Sakti R4',
+                        'initials' => 'NK',
+                        'photo' => asset('images/nadira.png'),
+                        'photo_class' => 'scale-[1.00] origin-bottom',
+                    ],
+                ];
+            @endphp
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+                {{-- Kiri: Judul, Deskripsi, Link & Search --}}
+                <div class="lg:col-span-4 space-y-5">
+                    <div class="space-y-3">
+                        <h2 class="font-display text-3xl sm:text-4xl font-bold text-ink leading-tight">
+                            Dokter-Dokter Klinik Rumah Sakti R4
+                        </h2>
+                        <p class="text-sm sm:text-base text-slate-600 leading-relaxed">
+                            Mengupayakan kenyamanan dan kesembuhan Anda adalah prioritas pelayanan kami.
+                        </p>
+                    </div>
+
+                    <div>
+                        <a href="#tabel-jadwal-dokter"
+                           class="inline-flex items-center gap-2 text-sm font-semibold text-ink hover:text-primary-700 transition-colors">
+                            <span>Lihat Semua Dokter</span>
+                            <svg class="w-4 h-4 text-primary-700" aria-hidden="true" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+                            </svg>
+                        </a>
+                    </div>
+
+                    <form id="doctor-search-form" class="flex items-stretch rounded-lg bg-white border border-[#C8C1B4] overflow-hidden shadow-xs">
+                        <div class="flex items-center pl-3.5 text-slate-500">
+                            <svg class="w-4 h-4" aria-hidden="true" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z" />
+                            </svg>
+                        </div>
+                        <input id="doctor-search-input"
+                               type="text"
+                               placeholder="Nama Dokter atau Poli..."
+                               aria-label="Cari nama dokter atau poli"
+                               class="flex-1 min-w-0 px-3 py-2.5 text-sm text-ink placeholder:text-slate-400 bg-transparent focus:outline-none" />
+                        <button type="submit"
+                                class="px-5 bg-primary-700 hover:bg-primary-800 text-white text-sm font-semibold transition-colors shrink-0">
+                            Cari
+                        </button>
+                    </form>
+                </div>
+
+                {{-- Kanan: Marquee Kartu Dokter bergerak terus ke kiri --}}
+                <div class="lg:col-span-8 relative">
+                    <div id="doctor-marquee-viewport" class="doctor-marquee py-2 -my-2" aria-label="Daftar dokter klinik">
+                        <div id="doctor-marquee-track" class="doctor-marquee__track">
+                            {{-- Group 1 (utama) --}}
+                            <div class="doctor-marquee__group" aria-hidden="false">
+                                @foreach($doctorProfiles as $doc)
+                                    <article data-doctor-card
+                                             data-search="{{ strtolower($doc['name'] . ' ' . $doc['specialty'] . ' ' . ($doc['nrp'] ?? '')) }}"
+                                             class="group shrink-0 w-[235px] sm:w-[250px] bg-white rounded-xl border border-[#DDD6CA] overflow-hidden flex flex-col transition-all duration-300 ease-out hover:-translate-y-1.5 hover:shadow-md hover:border-primary-300">
+                                        {{-- Area Foto Portrait --}}
+                                        <div class="relative aspect-[4/4.5] bg-gradient-to-b from-slate-200 via-slate-100 to-slate-200 overflow-hidden flex items-end justify-center">
+                                            @if(!empty($doc['photo']))
+                                                <div class="w-full h-full flex items-end justify-center transition-transform duration-500 ease-out group-hover:scale-105 origin-bottom">
+                                                    <img src="{{ $doc['photo'] }}"
+                                                         alt="{{ $doc['name'] }}"
+                                                         class="w-full h-full object-contain object-bottom {{ $doc['photo_class'] ?? 'scale-[1.08] origin-bottom' }}" />
+                                                </div>
+                                            @else
+                                                <div class="w-full h-full flex flex-col items-center justify-center gap-2 text-slate-500">
+                                                    <div class="w-20 h-20 rounded-full bg-white/90 border border-slate-200 shadow-xs flex items-center justify-center font-display font-bold text-2xl text-primary-800">
+                                                        {{ $doc['initials'] }}
+                                                    </div>
+                                                    <span class="text-[11px] font-medium text-slate-500">Foto Dokter</span>
+                                                </div>
+                                            @endif
+
+                                            <div class="absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-slate-900/35 to-transparent pointer-events-none"></div>
+
+                                            <span class="absolute left-3 bottom-3 inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white text-xs font-semibold text-primary-800 shadow-xs">
+                                                <svg class="w-3.5 h-3.5 text-primary-700 shrink-0" aria-hidden="true" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15" />
+                                                </svg>
+                                                <span>{{ $doc['specialty'] }}</span>
+                                            </span>
+                                        </div>
+
+                                        {{-- Nama, NRP & Lokasi Klinik --}}
+                                        <div class="p-4 flex-1 flex flex-col justify-between gap-2">
+                                            <div class="space-y-0.5">
+                                                <h3 class="font-display font-bold text-base text-ink leading-snug line-clamp-2">
+                                                    {{ $doc['name'] }}
+                                                </h3>
+                                                @if(!empty($doc['nrp']))
+                                                    <p class="text-xs font-medium text-slate-600 tabular-nums">{{ $doc['nrp'] }}</p>
+                                                @endif
+                                            </div>
+                                            <div class="flex items-center gap-1.5 text-xs text-slate-500">
+                                                <svg class="w-3.5 h-3.5 shrink-0" aria-hidden="true" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+                                                    <path stroke-linecap="round" stroke-linejoin="round" d="M3 21h18M5 21V7l7-4 7 4v14M9 21v-4h6v4" />
+                                                </svg>
+                                                <span class="truncate">{{ $doc['clinic'] }}</span>
+                                            </div>
+                                        </div>
+                                    </article>
+                                @endforeach
+                            </div>
+
+                            {{-- Group 2 (duplikat untuk loop mulus ke kiri) --}}
+                            <div class="doctor-marquee__group doctor-marquee__group--clone" aria-hidden="true" inert>
+                                @foreach($doctorProfiles as $doc)
+                                    <article class="group shrink-0 w-[235px] sm:w-[250px] bg-white rounded-xl border border-[#DDD6CA] overflow-hidden flex flex-col transition-all duration-300 ease-out hover:-translate-y-1.5 hover:shadow-md hover:border-primary-300">
+                                        <div class="relative aspect-[4/4.5] bg-gradient-to-b from-slate-200 via-slate-100 to-slate-200 overflow-hidden flex items-end justify-center">
+                                            @if(!empty($doc['photo']))
+                                                <div class="w-full h-full flex items-end justify-center transition-transform duration-500 ease-out group-hover:scale-105 origin-bottom">
+                                                    <img src="{{ $doc['photo'] }}"
+                                                         alt="{{ $doc['name'] }}"
+                                                         class="w-full h-full object-contain object-bottom {{ $doc['photo_class'] ?? 'scale-[1.08] origin-bottom' }}" />
+                                                </div>
+                                            @else
+                                                <div class="w-full h-full flex flex-col items-center justify-center gap-2 text-slate-500">
+                                                    <div class="w-20 h-20 rounded-full bg-white/90 border border-slate-200 shadow-xs flex items-center justify-center font-display font-bold text-2xl text-primary-800">
+                                                        {{ $doc['initials'] }}
+                                                    </div>
+                                                    <span class="text-[11px] font-medium text-slate-500">Foto Dokter</span>
+                                                </div>
+                                            @endif
+
+                                            <div class="absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-slate-900/35 to-transparent pointer-events-none"></div>
+
+                                            <span class="absolute left-3 bottom-3 inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white text-xs font-semibold text-primary-800 shadow-xs">
+                                                <svg class="w-3.5 h-3.5 text-primary-700 shrink-0" aria-hidden="true" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15" />
+                                                </svg>
+                                                <span>{{ $doc['specialty'] }}</span>
+                                            </span>
+                                        </div>
+
+                                        <div class="p-4 flex-1 flex flex-col justify-between gap-2">
+                                            <div class="space-y-0.5">
+                                                <h3 class="font-display font-bold text-base text-ink leading-snug line-clamp-2">
+                                                    {{ $doc['name'] }}
+                                                </h3>
+                                                @if(!empty($doc['nrp']))
+                                                    <p class="text-xs font-medium text-slate-600 tabular-nums">{{ $doc['nrp'] }}</p>
+                                                @endif
+                                            </div>
+                                            <div class="flex items-center gap-1.5 text-xs text-slate-500">
+                                                <svg class="w-3.5 h-3.5 shrink-0" aria-hidden="true" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+                                                    <path stroke-linecap="round" stroke-linejoin="round" d="M3 21h18M5 21V7l7-4 7 4v14M9 21v-4h6v4" />
+                                                </svg>
+                                                <span class="truncate">{{ $doc['clinic'] }}</span>
+                                            </div>
+                                        </div>
+                                    </article>
+                                @endforeach
+                            </div>
+                        </div>
+                    </div>
+
+                    {{-- Pesan jika pencarian kosong --}}
+                    <div id="doctor-empty-state" class="hidden py-12 text-center bg-white rounded-xl border border-[#DDD6CA] text-sm text-slate-600">
+                        Dokter tidak ditemukan. Coba kata kunci lain atau kosongkan pencarian.
+                    </div>
+                </div>
+            </div>
+
+            {{-- 4b. Tabel Jadwal Praktik Dokter --}}
+            <div id="tabel-jadwal-dokter" class="scroll-mt-20 pt-10 border-t border-[#DDD6CA] space-y-6">
             <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
                 <div>
                     <h2 class="font-display text-2xl sm:text-3xl font-bold text-ink">Jadwal Praktik Dokter</h2>
@@ -201,11 +504,12 @@
                     </tbody>
                 </table>
             </div>
+            </div>
         </div>
     </section>
 
-    {{-- 5. Edukasi & Informasi Klinik --}}
-    <section class="py-16 bg-stone-soft">
+    {{-- 5. Edukasi & Informasi Klinik (Putih) --}}
+    <section class="py-16 bg-white">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
             <div class="lg:col-span-5 space-y-4">
                 <h2 class="font-display text-2xl sm:text-3xl font-bold text-ink">Panduan &amp; Edukasi Pasien</h2>
@@ -275,5 +579,40 @@
                 });
             });
         });
+
+        // Pencarian Dokter pada Marquee
+        (() => {
+            const viewport = document.getElementById('doctor-marquee-viewport');
+            const searchForm = document.getElementById('doctor-search-form');
+            const searchInput = document.getElementById('doctor-search-input');
+            const emptyState = document.getElementById('doctor-empty-state');
+            const cards = Array.from(document.querySelectorAll('[data-doctor-card]'));
+
+            if (!viewport || cards.length === 0) return;
+
+            const applySearch = () => {
+                const q = (searchInput?.value || '').trim().toLowerCase();
+                let visibleCount = 0;
+
+                cards.forEach((card) => {
+                    const haystack = card.getAttribute('data-search') || '';
+                    const match = q === '' || haystack.includes(q);
+                    card.classList.toggle('hidden', !match);
+                    if (match) visibleCount += 1;
+                });
+
+                viewport.classList.toggle('is-searching', q !== '');
+                const hasVisible = visibleCount > 0;
+                emptyState?.classList.toggle('hidden', hasVisible);
+                viewport.classList.toggle('hidden', !hasVisible);
+            };
+
+            searchForm?.addEventListener('submit', (e) => {
+                e.preventDefault();
+                applySearch();
+            });
+
+            searchInput?.addEventListener('input', applySearch);
+        })();
     </script>
 </x-layouts.app>
