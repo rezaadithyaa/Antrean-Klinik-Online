@@ -22,11 +22,28 @@ class UserSeeder extends Seeder
             ]
         );
 
-        // 2. Akun Dokter (3 dokter untuk 3 poli)
+        // 2. Akun Dokter (4 anggota kelompok sesuai resources/views/public/home.blade.php)
         $doctors = [
-            ['name' => 'dr. Andi Pratama', 'email' => 'andi.dokter@klinik.test'],
-            ['name' => 'drg. Sinta Lestari', 'email' => 'sinta.dokter@klinik.test'],
-            ['name' => 'dr. Budi Santoso, Sp.A', 'email' => 'budi.dokter@klinik.test'],
+            [
+                'name' => 'Reza Adithya Wijaya', // NRP: 152025054
+                'email' => 'reza.dokter@klinik.test',
+                'photo' => 'images/reza.png',
+            ],
+            [
+                'name' => 'Nurizki', // NRP: 152025035
+                'email' => 'nurizki.dokter@klinik.test',
+                'photo' => 'images/nurizki.png',
+            ],
+            [
+                'name' => 'Rexa Nafis Pragata', // NRP: 152025055
+                'email' => 'rexa.dokter@klinik.test',
+                'photo' => 'images/rexa.png',
+            ],
+            [
+                'name' => 'Rakan Danendra Darmawan', // NRP: 152025099
+                'email' => 'rakan.dokter@klinik.test',
+                'photo' => 'images/rakan.png',
+            ],
         ];
 
         foreach ($doctors as $doc) {
@@ -36,6 +53,7 @@ class UserSeeder extends Seeder
                     'name' => $doc['name'],
                     'password' => Hash::make('password123'),
                     'role' => 'dokter',
+                    'photo' => $doc['photo'],
                     'is_active' => true,
                 ]
             );

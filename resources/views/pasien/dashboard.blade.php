@@ -4,7 +4,7 @@
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div>
                 <h1 class="font-display text-2xl sm:text-3xl font-bold text-ink">Antrean &amp; Status Kunjungan</h1>
-                <p class="text-sm text-slate-700 mt-1">Aulia Rahman | No. Rekam Medis: <strong class="text-ink">RM-20260412</strong></p>
+                <p class="text-sm text-slate-700 mt-1">{{ $patient?->name ?? auth()->user()?->name ?? 'Pasien' }} | No. Rekam Medis: <strong class="text-ink">{{ $patient ? 'RM-' . str_pad((string) $patient->id, 6, '0', STR_PAD_LEFT) : '-' }}</strong></p>
             </div>
             <x-button href="{{ url('/pasien/daftar-antrean') }}">Daftar Antrean Baru</x-button>
         </div>

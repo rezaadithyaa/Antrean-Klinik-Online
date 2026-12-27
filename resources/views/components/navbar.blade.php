@@ -28,12 +28,35 @@
         ],
     };
 
-    $userProfile = match ($role) {
-        'pasien' => ['name' => 'Aulia Rahman', 'subtitle' => 'RM-20260412', 'initials' => 'AR'],
-        'dokter' => ['name' => 'dr. Nadira Kusuma, Sp.PD', 'subtitle' => 'Penyakit Dalam', 'initials' => 'NK'],
-        'admin' => ['name' => 'Reza Pratama', 'subtitle' => 'Admin Klinik', 'initials' => 'RP'],
-        default => null,
-    };
+    $authUser = auth()->user();
+    $userProfile = null;
+    if ($authUser) {
+        $words = preg_split('/\s+/', trim($authUser->name)) ?: [];
+        $initials = collect($words)
+            ->map(fn ($w) => strtoupper(mb_substr($w, 0, 1)))
+            ->take(2)
+            ->implode('') ?: 'U';
+
+        $subtitle = match ($authUser->role) {
+            'pasien' => $authUser->patient ? 'RM-' . str_pad((string) $authUser->patient->id, 6, '0', STR_PAD_LEFT) : 'Pasien',
+            'dokter' => $authUser->doctor?->polyclinic?->name ?? 'Dokter',
+            'admin' => 'Admin Klinik',
+            default => ucfirst($authUser->role),
+        };
+
+        $userProfile = [
+            'name' => $authUser->name,
+            'subtitle' => $subtitle,
+            'initials' => $initials,
+        ];
+    } elseif ($role !== 'guest') {
+        $userProfile = match ($role) {
+            'pasien' => ['name' => 'Pasien', 'subtitle' => '-', 'initials' => 'P'],
+            'dokter' => ['name' => 'Dokter', 'subtitle' => '-', 'initials' => 'D'],
+            'admin' => ['name' => 'Admin Klinik', 'subtitle' => '-', 'initials' => 'A'],
+            default => null,
+        };
+    }
 @endphp
 
 <header class="sticky top-0 z-40 bg-white border-b border-[#E6E1D6] no-print">

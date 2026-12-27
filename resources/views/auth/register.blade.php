@@ -7,17 +7,19 @@
             </div>
 
             <x-card>
-                <form id="register-form" class="space-y-4" novalidate>
-                    <x-input label="Nama Lengkap (sesuai KTP)" name="name" placeholder="Nama lengkap Anda" required />
+                <form id="register-form" method="POST" action="{{ route('register.store') }}" class="space-y-4">
+                    @csrf
+
+                    <x-input label="Nama Lengkap (sesuai KTP)" name="name" :value="old('name')" placeholder="Nama lengkap Anda" required />
 
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                        <x-input label="NIK" name="nik" placeholder="16 digit NIK" required />
-                        <x-input label="Tanggal Lahir" name="dob" type="date" required />
+                        <x-input label="NIK" name="nik" :value="old('nik')" placeholder="16 digit NIK" required />
+                        <x-input label="Tanggal Lahir" name="dob" type="date" :value="old('dob')" required />
                     </div>
 
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                        <x-input label="Nomor HP / WhatsApp" name="phone" type="tel" placeholder="0812xxxxxxxx" required />
-                        <x-input label="Email" name="email" type="email" placeholder="nama@email.com" required />
+                        <x-input label="Nomor HP / WhatsApp" name="phone" type="tel" :value="old('phone')" placeholder="0812xxxxxxxx" required />
+                        <x-input label="Email" name="email" type="email" :value="old('email')" placeholder="nama@email.com" required />
                     </div>
 
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -25,38 +27,21 @@
                         <x-input label="Konfirmasi Kata Sandi" name="password_confirmation" type="password" placeholder="Ulangi kata sandi" required />
                     </div>
 
-                    <div id="register-error" role="alert" class="hidden p-3 rounded-md bg-rose-50 border border-rose-300 text-xs font-medium text-rose-800"></div>
+                    @if ($errors->any())
+                        <div role="alert" class="p-3 rounded-md bg-rose-50 border border-rose-300 text-xs font-medium text-rose-800 space-y-1">
+                            @foreach ($errors->all() as $error)
+                                <p>{{ $error }}</p>
+                            @endforeach
+                        </div>
+                    @endif
 
                     <x-button type="submit" class="w-full" size="lg">Buat Akun Pasien</x-button>
                 </form>
 
                 <div class="mt-5 pt-5 border-t border-[#EAE5DC] text-center text-sm text-slate-700">
-                    Sudah memiliki akun? <a href="{{ url('/login') }}" class="font-semibold text-primary-800 hover:underline">Masuk di sini</a>
+                    Sudah memiliki akun? <a href="{{ route('login') }}" class="font-semibold text-primary-800 hover:underline">Masuk di sini</a>
                 </div>
             </x-card>
         </div>
     </div>
-
-    <script>
-        document.getElementById('register-form').addEventListener('submit', function (e) {
-            e.preventDefault();
-            const name = document.getElementById('name').value.trim();
-            const pw = document.getElementById('password').value;
-            const pwc = document.getElementById('password_confirmation').value;
-            const err = document.getElementById('register-error');
-
-            if (!name || pw.length < 8) {
-                err.textContent = 'Pastikan nama lengkap terisi dan kata sandi minimal 8 karakter.';
-                err.classList.remove('hidden');
-                return;
-            }
-            if (pw !== pwc) {
-                err.textContent = 'Konfirmasi kata sandi tidak cocok.';
-                err.classList.remove('hidden');
-                return;
-            }
-            err.classList.add('hidden');
-            window.location.href = '{{ url('/login') }}';
-        });
-    </script>
 </x-layouts.app>

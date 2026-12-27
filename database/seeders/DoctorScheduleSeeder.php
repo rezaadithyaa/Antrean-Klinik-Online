@@ -14,7 +14,7 @@ class DoctorScheduleSeeder extends Seeder
     {
         $assignments = [
             [
-                'email' => 'andi.dokter@klinik.test',
+                'email' => 'reza.dokter@klinik.test',
                 'poli_code' => 'UMM',
                 'schedules' => [
                     ['day' => 1, 'start_time' => '08:00:00', 'end_time' => '12:00:00', 'quota' => 20],
@@ -23,7 +23,7 @@ class DoctorScheduleSeeder extends Seeder
                 ],
             ],
             [
-                'email' => 'sinta.dokter@klinik.test',
+                'email' => 'nurizki.dokter@klinik.test',
                 'poli_code' => 'GIG',
                 'schedules' => [
                     ['day' => 2, 'start_time' => '09:00:00', 'end_time' => '13:00:00', 'quota' => 12],
@@ -32,11 +32,19 @@ class DoctorScheduleSeeder extends Seeder
                 ],
             ],
             [
-                'email' => 'budi.dokter@klinik.test',
+                'email' => 'rexa.dokter@klinik.test',
                 'poli_code' => 'KIA',
                 'schedules' => [
                     ['day' => 1, 'start_time' => '13:00:00', 'end_time' => '16:00:00', 'quota' => 15],
                     ['day' => 4, 'start_time' => '13:00:00', 'end_time' => '16:00:00', 'quota' => 15],
+                ],
+            ],
+            [
+                'email' => 'rakan.dokter@klinik.test',
+                'poli_code' => 'PDM',
+                'schedules' => [
+                    ['day' => 2, 'start_time' => '13:00:00', 'end_time' => '16:00:00', 'quota' => 15],
+                    ['day' => 5, 'start_time' => '13:00:00', 'end_time' => '16:00:00', 'quota' => 15],
                 ],
             ],
         ];

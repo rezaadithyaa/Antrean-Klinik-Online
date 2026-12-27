@@ -11,8 +11,9 @@ class PolyclinicSeeder extends Seeder
     {
         $polyclinics = [
             ['name' => 'Poli Umum', 'code' => 'UMM'],
-            ['name' => 'Poli Gigi', 'code' => 'GIG'],
-            ['name' => 'Poli KIA & Anak', 'code' => 'KIA'],
+            ['name' => 'Poli Gigi & Mulut', 'code' => 'GIG'],
+            ['name' => 'Poli Anak', 'code' => 'KIA'],
+            ['name' => 'Penyakit Dalam', 'code' => 'PDM'],
         ];
 
         foreach ($polyclinics as $poli) {

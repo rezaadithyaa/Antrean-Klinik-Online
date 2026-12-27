@@ -78,7 +78,7 @@ Aplikasi web manajemen antrean dan layanan klinik berbasis **Laravel 13** (PHP `
 
    SESSION_DRIVER=file
    ```
-   > **Penting:** Pastikan `SESSION_DRIVER=file` digunakan di `.env` karena skema `db_rumah_sakti_R4` terdiri dari 16 tabel domain klinik dan tidak menggunakan tabel `sessions` bawaan Laravel.
+   > **Catatan:** Di lokal disarankan memakai `SESSION_DRIVER=file` agar lebih cepat dan hemat *egress* Railway. Jika tabel `sessions` sudah tersedia (dibuat lewat migrasi Laravel), `SESSION_DRIVER=database` juga dapat digunakan terutama saat deploy ke production.
 
 5. **Migrasi & Seeder (jika setup di database lokal baru)**
    ```bash
@@ -97,18 +97,19 @@ Aplikasi web manajemen antrean dan layanan klinik berbasis **Laravel 13** (PHP `
 
 ---
 
-## Akun Demo (Seeder)
+## Anggota Kelompok & Akun Demo (Seeder)
 
-Semua akun demo di bawah dibuat oleh [`Database\Seeders\UserSeeder`](./database/seeders/UserSeeder.php) dengan password default: **`password123`**.
+Semua akun demo di bawah dibuat oleh [`Database\Seeders\UserSeeder`](./database/seeders/UserSeeder.php) dengan password default: **`password123`**. Keempat anggota kelompok terdaftar sebagai akun **Dokter** sesuai data di halaman utama ([`resources/views/public/home.blade.php`](./resources/views/public/home.blade.php)).
 
-| Peran | Nama | Email | Password |
-| :--- | :--- | :--- | :--- |
-| **Admin** | Admin Klinik | `admin@klinik.test` | `password123` |
-| **Dokter** | dr. Andi Pratama | `andi.dokter@klinik.test` | `password123` |
-| **Dokter** | drg. Sinta Lestari | `sinta.dokter@klinik.test` | `password123` |
-| **Dokter** | dr. Budi Santoso, Sp.A | `budi.dokter@klinik.test` | `password123` |
-| **Pasien** | Rina Kartika | `rina.pasien@klinik.test` | `password123` |
-| **Pasien** | Dimas Saputra | `dimas.pasien@klinik.test` | `password123` |
+| Peran | Nama | NRP | Poli / Keterangan | Email | Password |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Admin** | Admin Klinik | - | Administrator | `admin@klinik.test` | `password123` |
+| **Dokter** | Reza Adithya Wijaya | `152025054` | Poli Umum (`UMM`) | `reza.dokter@klinik.test` | `password123` |
+| **Dokter** | Nurizki | `152025035` | Poli Gigi & Mulut (`GIG`) | `nurizki.dokter@klinik.test` | `password123` |
+| **Dokter** | Rexa Nafis Pragata | `152025055` | Poli Anak (`KIA`) | `rexa.dokter@klinik.test` | `password123` |
+| **Dokter** | Rakan Danendra Darmawan | `152025099` | Penyakit Dalam (`PDM`) | `rakan.dokter@klinik.test` | `password123` |
+| **Pasien** | Rina Kartika | - | Akun Pasien Demo | `rina.pasien@klinik.test` | `password123` |
+| **Pasien** | Dimas Saputra | - | Akun Pasien Demo | `dimas.pasien@klinik.test` | `password123` |
 
 ---
 
