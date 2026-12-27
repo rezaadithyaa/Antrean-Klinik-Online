@@ -250,12 +250,13 @@
                         'photo_class' => 'scale-[1.18] origin-bottom',
                     ],
                     [
-                        'name' => 'Rakan Danendra',
-                        'nrp' => 'NRP - Isi NRP',
+                        'name' => 'Rakan Danendra Darmawan',
+                        'nrp' => '152025099',
                         'specialty' => 'Penyakit Dalam',
                         'clinic' => 'Klinik Rumah Sakti R4',
                         'initials' => 'RD',
-                        'photo' => null,
+                        'photo' => asset('images/rakan.png'),
+                        'photo_class' => 'scale-[1] origin-bottom',
                     ],
 
                     // 4 Dokter dari Data Dummy Jadwal
