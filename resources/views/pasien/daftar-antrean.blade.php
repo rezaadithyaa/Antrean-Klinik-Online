@@ -12,10 +12,10 @@
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                     @php
                         $slots = [
-                            ['id' => 'slot1', 'poli' => 'Poli Umum', 'dokter' => 'dr. Bagus Santoso', 'waktu' => 'Hari ini, 08.00 - 14.00 WIB', 'kuota' => 'Sisa 6 kuota', 'checked' => true],
-                            ['id' => 'slot2', 'poli' => 'Poli Gigi & Mulut', 'dokter' => 'drg. Sari Wulandari', 'waktu' => 'Hari ini, 09.00 - 15.00 WIB', 'kuota' => 'Sisa 4 kuota', 'checked' => false],
-                            ['id' => 'slot3', 'poli' => 'Poli Anak', 'dokter' => 'dr. Maya Putri, Sp.A', 'waktu' => 'Besok, 08.30 - 13.30 WIB', 'kuota' => 'Sisa 8 kuota', 'checked' => false],
-                            ['id' => 'slot4', 'poli' => 'Poli Penyakit Dalam', 'dokter' => 'dr. Nadira Kusuma, Sp.PD', 'waktu' => 'Hari ini, 13.00 - 18.00 WIB', 'kuota' => 'Sisa 3 kuota', 'checked' => false],
+                            ['id' => 'slot1', 'poli' => 'Poli Umum', 'dokter' => 'Reza Adithya Wijaya (NRP: 152025054)', 'waktu' => 'Hari ini, 08.00 - 14.00 WIB', 'kuota' => 'Sisa 6 kuota', 'checked' => true],
+                            ['id' => 'slot2', 'poli' => 'Poli Gigi & Mulut', 'dokter' => 'Nurizki (NRP: 152025035)', 'waktu' => 'Hari ini, 09.00 - 15.00 WIB', 'kuota' => 'Sisa 4 kuota', 'checked' => false],
+                            ['id' => 'slot3', 'poli' => 'Poli Anak', 'dokter' => 'Rexa Nafis Pragata (NRP: 152025055)', 'waktu' => 'Besok, 08.30 - 13.30 WIB', 'kuota' => 'Sisa 8 kuota', 'checked' => false],
+                            ['id' => 'slot4', 'poli' => 'Poli Penyakit Dalam', 'dokter' => 'Rakan Danendra Darmawan (NRP: 152025099)', 'waktu' => 'Hari ini, 13.00 - 18.00 WIB', 'kuota' => 'Sisa 3 kuota', 'checked' => false],
                         ];
                     @endphp
                     @foreach($slots as $slot)

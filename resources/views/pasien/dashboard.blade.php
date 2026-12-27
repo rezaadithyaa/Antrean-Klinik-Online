@@ -28,7 +28,7 @@
                     <div>
                         <div class="text-xs text-primary-800 font-semibold">Tiket Antrean Terverifikasi Dokter</div>
                         <h2 class="font-display text-xl sm:text-2xl font-bold text-ink mt-0.5">Poli Penyakit Dalam</h2>
-                        <p class="text-sm text-slate-700">dr. Nadira Kusuma, Sp.PD | 13.00 - 18.00 WIB</p>
+                        <p class="text-sm text-slate-700">Rakan Danendra Darmawan (NRP: 152025099) | 13.00 - 18.00 WIB</p>
                     </div>
                     <div class="bg-white border border-[#D4CEC2] text-ink px-5 py-3 rounded-lg text-center min-w-[120px]">
                         <div class="text-[11px] font-bold uppercase tracking-wider text-slate-600">Nomor Anda</div>
@@ -60,7 +60,7 @@
                     <div class="pt-2 border-t border-[#EAE5DC] space-y-2">
                         <div class="text-xs font-bold text-slate-600">Catatan Terbaru</div>
                         <p class="text-sm text-ink">
-                            <strong>10 menit lalu:</strong> dr. Nadira Kusuma menyetujui pendaftaran Anda dan menerbitkan nomor antrean <strong>D-007</strong>.
+                            <strong>10 menit lalu:</strong> Rakan Danendra Darmawan (NRP: 152025099) menyetujui pendaftaran Anda dan menerbitkan nomor antrean <strong>D-007</strong>.
                         </p>
                     </div>
                 </div>
@@ -74,7 +74,7 @@
                 </div>
                 <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 py-3 border-t border-[#EAE5DC] text-sm">
                     <div>
-                        <div class="font-semibold text-ink">02 Des 2026 | Poli Umum (dr. Bagus Santoso)</div>
+                        <div class="font-semibold text-ink">02 Des 2026 | Poli Umum (Reza Adithya Wijaya — NRP: 152025054)</div>
                         <div class="text-slate-600 mt-0.5">Diagnosis: Faringitis Akut / ISPA Ringan</div>
                     </div>
                     <a href="{{ url('/pasien/riwayat') }}" class="font-semibold text-primary-800 hover:underline shrink-0">Detail &amp; Cetak</a>
