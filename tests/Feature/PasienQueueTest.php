@@ -75,7 +75,10 @@ class PasienQueueTest extends TestCase
             'nik' => fake()->unique()->numerify('################'),
             'name' => $user->name,
         ]);
-        $polyclinic = Polyclinic::create();
+        $polyclinic = Polyclinic::create([
+            'name' => 'Poli Umum',
+            'code' => 'UMM01',
+        ]);
         $doctorUser = User::factory()->create(['role' => 'dokter', 'is_active' => true]);
         $doctor = Doctor::create([
             'user_id' => $doctorUser->id,

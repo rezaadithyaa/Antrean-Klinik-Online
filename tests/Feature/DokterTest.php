@@ -80,7 +80,10 @@ class DokterTest extends TestCase
 
     private function doctorWithSchedule(): array
     {
-        $polyclinic = Polyclinic::create();
+        $polyclinic = Polyclinic::create([
+            'name' => 'Poli Umum',
+            'code' => 'UMM01',
+        ]);
         $doctorUser = User::factory()->create(['role' => 'dokter', 'is_active' => true]);
         $doctor = Doctor::create([
             'user_id' => $doctorUser->id,
