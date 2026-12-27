@@ -157,10 +157,10 @@
                 <div class="lg:col-span-5 divide-y divide-[#DDD6CA] border-t border-b border-[#DDD6CA]" role="tablist" aria-label="Daftar Poli Klinik">
                     @php
                         $polis = [
-                            ['id' => 'umum', 'no' => '01', 'name' => 'Poli Umum', 'dokter' => 'dr. Bagus Santoso', 'jam' => '08.00 - 14.00 WIB', 'kuota' => '6 dari 24 kuota tersedia', 'desc' => 'Melayani konsultasi keluhan umum, pemeriksaan fisik, cek tekanan darah, surat keterangan sehat, serta rujukan spesialis bila diperlukan.'],
-                            ['id' => 'gigi', 'no' => '02', 'name' => 'Poli Gigi & Mulut', 'dokter' => 'drg. Sari Wulandari', 'jam' => '09.00 - 15.00 WIB', 'kuota' => '4 dari 14 kuota tersedia', 'desc' => 'Melayani pembersihan karang gigi (scaling), penambalan gigi berlubang, pencabutan, dan konsultasi kesehatan gusi.'],
-                            ['id' => 'anak', 'no' => '03', 'name' => 'Poli Anak', 'dokter' => 'dr. Maya Putri, Sp.A', 'jam' => '08.30 - 13.30 WIB', 'kuota' => '8 dari 16 kuota tersedia', 'desc' => 'Pemeriksaan kesehatan bayi dan anak, pemantauan tumbuh kembang, imunisasi dasar lengkap, serta konsultasi gizi anak.'],
-                            ['id' => 'dalam', 'no' => '04', 'name' => 'Poli Penyakit Dalam', 'dokter' => 'dr. Nadira Kusuma, Sp.PD', 'jam' => '13.00 - 18.00 WIB', 'kuota' => '3 dari 12 kuota tersedia', 'desc' => 'Penanganan hipertensi, diabetes melitus, gangguan pencernaan kronis, kolesterol, dan kontrol pengobatan jangka panjang.'],
+                            ['id' => 'umum', 'no' => '01', 'name' => 'Poli Umum', 'dokter' => 'Reza Adithya Wijaya (NRP: 152025054)', 'jam' => '08.00 - 14.00 WIB', 'kuota' => '6 dari 24 kuota tersedia', 'desc' => 'Melayani konsultasi keluhan umum, pemeriksaan fisik, cek tekanan darah, surat keterangan sehat, serta rujukan spesialis bila diperlukan.'],
+                            ['id' => 'gigi', 'no' => '02', 'name' => 'Poli Gigi & Mulut', 'dokter' => 'Nurizki (NRP: 152025035)', 'jam' => '09.00 - 15.00 WIB', 'kuota' => '4 dari 14 kuota tersedia', 'desc' => 'Melayani pembersihan karang gigi (scaling), penambalan gigi berlubang, pencabutan, dan konsultasi kesehatan gusi.'],
+                            ['id' => 'anak', 'no' => '03', 'name' => 'Poli Anak', 'dokter' => 'Rexa Nafis Pragata (NRP: 152025055)', 'jam' => '08.30 - 13.30 WIB', 'kuota' => '8 dari 16 kuota tersedia', 'desc' => 'Pemeriksaan kesehatan bayi dan anak, pemantauan tumbuh kembang, imunisasi dasar lengkap, serta konsultasi gizi anak.'],
+                            ['id' => 'dalam', 'no' => '04', 'name' => 'Poli Penyakit Dalam', 'dokter' => 'Rakan Danendra Darmawan (NRP: 152025099)', 'jam' => '13.00 - 18.00 WIB', 'kuota' => '3 dari 12 kuota tersedia', 'desc' => 'Penanganan hipertensi, diabetes melitus, gangguan pencernaan kronis, kolesterol, dan kontrol pengobatan jangka panjang.'],
                         ];
                     @endphp
                     @foreach($polis as $idx => $p)
@@ -199,7 +199,7 @@
                     <dl class="grid grid-cols-1 sm:grid-cols-2 gap-4 p-4 rounded-lg bg-paper border border-[#E2DDD3] text-sm">
                         <div>
                             <dt class="text-xs text-slate-600">Dokter Bertugas</dt>
-                            <dd id="poli-detail-dokter" class="font-semibold text-ink mt-0.5">dr. Bagus Santoso</dd>
+                            <dd id="poli-detail-dokter" class="font-semibold text-ink mt-0.5">Reza Adithya Wijaya (NRP: 152025054)</dd>
                         </div>
                         <div>
                             <dt class="text-xs text-slate-600">Jam Praktik Hari Ini</dt>
@@ -257,39 +257,6 @@
                         'initials' => 'RD',
                         'photo' => asset('images/rakan.png'),
                         'photo_class' => 'scale-[1] origin-bottom',
-                    ],
-
-                    // 4 Dokter dari Data Dummy Jadwal
-                    [
-                        'name' => 'dr. Bagus Santoso',
-                        'specialty' => 'Poli Umum',
-                        'clinic' => 'Klinik Rumah Sakti R4',
-                        'initials' => 'BS',
-                        'photo' => asset('images/bagus.png'),
-                    ],
-                    [
-                        'name' => 'drg. Sari Wulandari',
-                        'specialty' => 'Poli Gigi',
-                        'clinic' => 'Klinik Rumah Sakti R4',
-                        'initials' => 'SW',
-                        'photo' => asset('images/sari.png'),
-                        'photo_class' => 'scale-[1.00] origin-bottom',
-                    ],
-                    [
-                        'name' => 'dr. Maya Putri, Sp.A',
-                        'specialty' => 'Poli Anak',
-                        'clinic' => 'Klinik Rumah Sakti R4',
-                        'initials' => 'MP',
-                        'photo' => asset('images/maya.png'),
-                        'photo_class' => 'scale-[1.00] origin-bottom',
-                    ],
-                    [
-                        'name' => 'dr. Nadira Kusuma, Sp.PD',
-                        'specialty' => 'Penyakit Dalam',
-                        'clinic' => 'Klinik Rumah Sakti R4',
-                        'initials' => 'NK',
-                        'photo' => asset('images/nadira.png'),
-                        'photo_class' => 'scale-[1.00] origin-bottom',
                     ],
                 ];
             @endphp
@@ -484,10 +451,10 @@
                     <tbody id="schedule-table-body" class="divide-y divide-[#EAE5DC]">
                         @php
                             $schedules = [
-                                ['dokter' => 'dr. Bagus Santoso', 'poli' => 'Poli Umum', 'hari' => 'Senin - Jumat', 'jam' => '08.00 - 14.00 WIB', 'kuota' => '6 dari 24', 'var' => 'success'],
-                                ['dokter' => 'drg. Sari Wulandari', 'poli' => 'Poli Gigi', 'hari' => 'Senin, Rabu, Jumat', 'jam' => '09.00 - 15.00 WIB', 'kuota' => '4 dari 14', 'var' => 'warning'],
-                                ['dokter' => 'dr. Maya Putri, Sp.A', 'poli' => 'Poli Anak', 'hari' => 'Selasa, Kamis, Sabtu', 'jam' => '08.30 - 13.30 WIB', 'kuota' => '8 dari 16', 'var' => 'success'],
-                                ['dokter' => 'dr. Nadira Kusuma, Sp.PD', 'poli' => 'Penyakit Dalam', 'hari' => 'Senin - Kamis', 'jam' => '13.00 - 18.00 WIB', 'kuota' => '3 dari 12', 'var' => 'warning'],
+                                ['dokter' => 'Reza Adithya Wijaya (NRP: 152025054)', 'poli' => 'Poli Umum', 'hari' => 'Senin - Jumat', 'jam' => '08.00 - 14.00 WIB', 'kuota' => '6 dari 24', 'var' => 'success'],
+                                ['dokter' => 'Nurizki (NRP: 152025035)', 'poli' => 'Poli Gigi', 'hari' => 'Senin, Rabu, Jumat', 'jam' => '09.00 - 15.00 WIB', 'kuota' => '4 dari 14', 'var' => 'warning'],
+                                ['dokter' => 'Rexa Nafis Pragata (NRP: 152025055)', 'poli' => 'Poli Anak', 'hari' => 'Selasa, Kamis, Sabtu', 'jam' => '08.30 - 13.30 WIB', 'kuota' => '8 dari 16', 'var' => 'success'],
+                                ['dokter' => 'Rakan Danendra Darmawan (NRP: 152025099)', 'poli' => 'Penyakit Dalam', 'hari' => 'Senin - Kamis', 'jam' => '13.00 - 18.00 WIB', 'kuota' => '3 dari 12', 'var' => 'warning'],
                             ];
                         @endphp
                         @foreach($schedules as $row)

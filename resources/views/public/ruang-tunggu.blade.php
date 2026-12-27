@@ -18,10 +18,10 @@
             <section class="overflow-x-auto my-auto">
                 @php
                     $displays = [
-                        ['poli' => 'Poli Umum', 'ruang' => '1', 'dokter' => 'dr. Bagus Santoso', 'current' => 'A-014', 'next' => ['A-015', 'A-016'], 'status' => 'Silakan masuk', 'highlight' => true],
-                        ['poli' => 'Poli Gigi & Mulut', 'ruang' => '2', 'dokter' => 'drg. Sari Wulandari', 'current' => 'B-006', 'next' => ['B-007', 'B-008'], 'status' => 'Sedang dilayani', 'highlight' => false],
-                        ['poli' => 'Poli Anak', 'ruang' => '3', 'dokter' => 'dr. Maya Putri, Sp.A', 'current' => 'C-009', 'next' => ['C-010', 'C-011'], 'status' => 'Silakan masuk', 'highlight' => true],
-                        ['poli' => 'Penyakit Dalam', 'ruang' => '4', 'dokter' => 'dr. Nadira Kusuma, Sp.PD', 'current' => 'D-004', 'next' => ['D-005', 'D-006'], 'status' => 'Sedang dilayani', 'highlight' => false],
+                        ['poli' => 'Poli Umum', 'ruang' => '1', 'dokter' => 'Reza Adithya Wijaya (NRP: 152025054)', 'current' => 'A-014', 'next' => ['A-015', 'A-016'], 'status' => 'Silakan masuk', 'highlight' => true],
+                        ['poli' => 'Poli Gigi & Mulut', 'ruang' => '2', 'dokter' => 'Nurizki (NRP: 152025035)', 'current' => 'B-006', 'next' => ['B-007', 'B-008'], 'status' => 'Sedang dilayani', 'highlight' => false],
+                        ['poli' => 'Poli Anak', 'ruang' => '3', 'dokter' => 'Rexa Nafis Pragata (NRP: 152025055)', 'current' => 'C-009', 'next' => ['C-010', 'C-011'], 'status' => 'Silakan masuk', 'highlight' => true],
+                        ['poli' => 'Penyakit Dalam', 'ruang' => '4', 'dokter' => 'Rakan Danendra Darmawan (NRP: 152025099)', 'current' => 'D-004', 'next' => ['D-005', 'D-006'], 'status' => 'Sedang dilayani', 'highlight' => false],
                     ];
                 @endphp
 

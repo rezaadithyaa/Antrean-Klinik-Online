@@ -29,9 +29,9 @@
                     <tbody class="divide-y divide-[#EAE5DC]">
                         @php
                             $queues = [
-                                ['id' => 'q1', 'no' => 'A-014', 'pasien' => 'Siti Aminah', 'poli' => 'Poli Umum | dr. Bagus Santoso', 'status' => 'Dipanggil', 'var' => 'primary'],
-                                ['id' => 'q2', 'no' => 'A-015', 'pasien' => 'Dani Pratama', 'poli' => 'Poli Umum | dr. Bagus Santoso', 'status' => 'Menunggu', 'var' => 'warning'],
-                                ['id' => 'q3', 'no' => 'D-007', 'pasien' => 'Aulia Rahman', 'poli' => 'Penyakit Dalam | dr. Nadira, Sp.PD', 'status' => 'Menunggu', 'var' => 'warning'],
+                                ['id' => 'q1', 'no' => 'A-014', 'pasien' => 'Siti Aminah', 'poli' => 'Poli Umum | Reza Adithya Wijaya (NRP: 152025054)', 'status' => 'Dipanggil', 'var' => 'primary'],
+                                ['id' => 'q2', 'no' => 'A-015', 'pasien' => 'Dani Pratama', 'poli' => 'Poli Umum | Reza Adithya Wijaya (NRP: 152025054)', 'status' => 'Menunggu', 'var' => 'warning'],
+                                ['id' => 'q3', 'no' => 'D-007', 'pasien' => 'Aulia Rahman', 'poli' => 'Penyakit Dalam | Rakan Danendra Darmawan (NRP: 152025099)', 'status' => 'Menunggu', 'var' => 'warning'],
                             ];
                         @endphp
                         @foreach($queues as $q)
@@ -72,7 +72,7 @@
                     <tbody class="divide-y divide-[#EAE5DC]">
                         <tr>
                             <td class="py-4 px-5 font-semibold text-ink">Budi Santoso (D-004)</td>
-                            <td class="py-4 px-5 text-slate-700">dr. Nadira Kusuma, Sp.PD</td>
+                            <td class="py-4 px-5 text-slate-700">Rakan Danendra Darmawan (NRP: 152025099)</td>
                             <td class="py-4 px-5 text-slate-800">Amlodipine 5mg (14 tablet)</td>
                             <td id="rx-stock" class="py-4 px-5 font-semibold text-ink tabular-nums">140 tablet</td>
                             <td class="py-4 px-5 text-right">

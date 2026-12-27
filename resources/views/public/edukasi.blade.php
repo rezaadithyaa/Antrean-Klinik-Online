@@ -27,9 +27,9 @@
             <div id="article-grid" class="grid grid-cols-1 md:grid-cols-3 gap-6">
                 @php
                     $articles = [
-                        ['cat' => 'Penyakit Kronis', 'variant' => 'info', 'title' => 'Mengelola Tekanan Darah Tinggi Secara Rutin di Rumah', 'author' => 'dr. Nadira Kusuma, Sp.PD', 'date' => '14 Des 2026', 'excerpt' => 'Tips memantau tensi harian, membatasi garam, dan kepatuhan minum obat antihipertensi.'],
-                        ['cat' => 'Ibu & Anak', 'variant' => 'success', 'title' => 'Kapan Anak Demam Perlu Segera Dibawa ke IGD?', 'author' => 'dr. Maya Putri, Sp.A', 'date' => '12 Des 2026', 'excerpt' => 'Kenali tanda bahaya demam tinggi, kejang demam, dan dehidrasi pada anak balita.'],
-                        ['cat' => 'Kesehatan Umum', 'variant' => 'primary', 'title' => 'Pentingnya Cek Kesehatan Berkala Setiap 6 Bulan', 'author' => 'dr. Bagus Santoso', 'date' => '10 Des 2026', 'excerpt' => 'Deteksi dini kolesterol, gula darah, dan fungsi ginjal membantu mencegah komplikasi.'],
+                        ['cat' => 'Penyakit Kronis', 'variant' => 'info', 'title' => 'Mengelola Tekanan Darah Tinggi Secara Rutin di Rumah', 'author' => 'Rakan Danendra Darmawan (NRP: 152025099)', 'date' => '14 Des 2026', 'excerpt' => 'Tips memantau tensi harian, membatasi garam, dan kepatuhan minum obat antihipertensi.'],
+                        ['cat' => 'Ibu & Anak', 'variant' => 'success', 'title' => 'Kapan Anak Demam Perlu Segera Dibawa ke IGD?', 'author' => 'Rexa Nafis Pragata (NRP: 152025055)', 'date' => '12 Des 2026', 'excerpt' => 'Kenali tanda bahaya demam tinggi, kejang demam, dan dehidrasi pada anak balita.'],
+                        ['cat' => 'Kesehatan Umum', 'variant' => 'primary', 'title' => 'Pentingnya Cek Kesehatan Berkala Setiap 6 Bulan', 'author' => 'Reza Adithya Wijaya (NRP: 152025054)', 'date' => '10 Des 2026', 'excerpt' => 'Deteksi dini kolesterol, gula darah, dan fungsi ginjal membantu mencegah komplikasi.'],
                     ];
                 @endphp
                 @foreach($articles as $art)
@@ -111,7 +111,7 @@
         <div class="space-y-4 text-sm text-slate-800 leading-relaxed">
             <div class="flex items-center gap-2 text-xs text-slate-600">
                 <x-badge variant="info">Penyakit Kronis</x-badge>
-                <span>dr. Nadira Kusuma, Sp.PD | 14 Des 2026</span>
+                <span>Rakan Danendra Darmawan (NRP: 152025099) | 14 Des 2026</span>
             </div>
             <p>Hipertensi kerap tidak menimbulkan gejala yang jelas. Pengukuran tekanan darah secara berkala di rumah membantu dokter mengevaluasi efektivitas terapi obat Anda.</p>
             <ul class="list-disc pl-5 space-y-1.5">

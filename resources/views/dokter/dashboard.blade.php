@@ -3,7 +3,7 @@
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div>
                 <h1 class="font-display text-2xl sm:text-3xl font-bold text-ink">Kotak Verifikasi Keluhan</h1>
-                <p class="text-sm text-slate-700 mt-1">dr. Nadira Kusuma, Sp.PD | Poli Penyakit Dalam | <span id="triage-remaining" class="font-semibold text-accent-700">2 menunggu verifikasi</span></p>
+                <p class="text-sm text-slate-700 mt-1">Rakan Danendra Darmawan (NRP: 152025099) | Poli Penyakit Dalam | <span id="triage-remaining" class="font-semibold text-accent-700">2 menunggu verifikasi</span></p>
             </div>
             <x-button href="{{ url('/dokter/pemeriksaan') }}">Buka Ruang Pemeriksaan</x-button>
         </div>

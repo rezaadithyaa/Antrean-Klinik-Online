@@ -27,8 +27,8 @@
                     </thead>
                     <tbody id="accounts-tbody" class="divide-y divide-[#EAE5DC]">
                         <tr>
-                            <td class="py-4 px-5 font-semibold text-ink">dr. Nadira Kusuma, Sp.PD</td>
-                            <td class="py-4 px-5 text-slate-700">nadira@klinikr4.id</td>
+                            <td class="py-4 px-5 font-semibold text-ink">Rakan Danendra Darmawan (NRP: 152025099)</td>
+                            <td class="py-4 px-5 text-slate-700">rakan.dokter@klinik.test</td>
                             <td class="py-4 px-5"><x-badge variant="info">Dokter</x-badge></td>
                             <td class="py-4 px-5"><span data-acc-status class="inline-flex items-center px-2.5 py-0.5 rounded text-xs font-semibold border bg-emerald-50 text-emerald-800 border-emerald-300">Aktif</span></td>
                             <td class="py-4 px-5 text-right">
@@ -63,13 +63,13 @@
                     <tbody class="divide-y divide-[#EAE5DC]">
                         <tr>
                             <td class="py-4 px-5 font-semibold text-ink">Poli Umum</td>
-                            <td class="py-4 px-5 text-slate-700">dr. Bagus Santoso</td>
+                            <td class="py-4 px-5 text-slate-700">Reza Adithya Wijaya (NRP: 152025054)</td>
                             <td class="py-4 px-5 text-slate-700">Senin - Jumat (08.00 - 14.00)</td>
                             <td class="py-4 px-5 font-semibold tabular-nums">24 Pasien</td>
                         </tr>
                         <tr>
                             <td class="py-4 px-5 font-semibold text-ink">Poli Penyakit Dalam</td>
-                            <td class="py-4 px-5 text-slate-700">dr. Nadira Kusuma, Sp.PD</td>
+                            <td class="py-4 px-5 text-slate-700">Rakan Danendra Darmawan (NRP: 152025099)</td>
                             <td class="py-4 px-5 text-slate-700">Senin - Kamis (13.00 - 18.00)</td>
                             <td class="py-4 px-5 font-semibold tabular-nums">12 Pasien</td>
                         </tr>
