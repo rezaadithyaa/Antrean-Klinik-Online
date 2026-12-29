@@ -1,5 +1,5 @@
 <x-layouts.app title="Daftar Antrean & Keluhan" role="pasien">
-    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
+    <div class="max-w-5xl mx-auto w-full py-8 space-y-8">
         <div>
             <h1 class="font-display text-2xl sm:text-3xl font-bold text-ink">Pilih Poli, Jadwal &amp; Isi Keluhan</h1>
             <p class="text-sm text-slate-700 mt-1">Dokter akan meninjau formulir keluhan Anda sebelum menerbitkan nomor antrean.</p>

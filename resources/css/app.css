@@ -181,4 +181,35 @@
         animation-iteration-count: 1 !important;
         transition-duration: 0.01ms !important;
     }
+
+    .queue-marquee__track {
+        width: 100%;
+        animation: none !important;
+        transform: none;
+    }
+
+    .queue-marquee__group {
+        flex-basis: 100%;
+    }
+
+    .queue-marquee__group[aria-hidden="true"] {
+        display: none;
+    }
+
+    .doctor-marquee__track {
+        width: 100%;
+        animation: none !important;
+        transform: none;
+        flex-wrap: wrap;
+    }
+
+    .doctor-marquee__group {
+        width: 100%;
+        flex-wrap: wrap;
+        padding-right: 0;
+    }
+
+    .doctor-marquee__group--clone {
+        display: none;
+    }
 }

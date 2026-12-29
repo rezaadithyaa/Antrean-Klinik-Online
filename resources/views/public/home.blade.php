@@ -2,7 +2,7 @@
     {{-- 1. Crisp White-to-Mint Mist Hero --}}
     <section class="bg-gradient-to-b from-primary-50/70 via-white to-white border-b border-slate-200">
         <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24 lg:py-28 text-center">
-            <h1 class="font-display text-4xl sm:text-5xl lg:text-6xl font-extrabold text-ink leading-[1.08] tracking-tight max-w-3xl mx-auto">
+            <h1 class="font-display text-4xl sm:text-5xl lg:text-6xl font-semibold text-ink leading-[1.08] tracking-tight max-w-3xl mx-auto">
                 Periksa lebih tenang,<br>
                 antrean lebih terukur.
             </h1>
@@ -33,7 +33,7 @@
                     <h2 class="font-display text-lg font-bold text-ink">Antrean Berjalan Hari Ini</h2>
                 </div>
 
-                <div class="queue-marquee flex-1" aria-label="Informasi antrean hari ini">
+                <div class="queue-marquee flex-1" role="region" aria-label="Informasi antrean hari ini">
                     <div class="queue-marquee__track">
                         <div class="queue-marquee__group" aria-hidden="false">
                     @php
@@ -86,7 +86,7 @@
                          class="w-full aspect-[4/3] object-cover" />
                 </div>
 
-                <div class="mt-4 grid grid-cols-3 gap-3">
+                <div class="mt-4 grid grid-cols-1 sm:grid-cols-3 gap-3">
                     <div class="p-4 rounded-xl bg-primary-900 text-white text-center">
                         <div class="font-display text-2xl sm:text-3xl font-extrabold tabular-nums">{{ $stats['polyclinics'] ?? $polyclinics->count() }}</div>
                         <div class="text-[11px] font-medium text-primary-100 mt-0.5">Poliklinik Aktif</div>
