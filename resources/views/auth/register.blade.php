@@ -10,19 +10,21 @@
                 <form id="register-form" method="POST" action="{{ route('register.store') }}" class="space-y-4">
                     @csrf
 
-                    <x-input label="Nama Lengkap (sesuai KTP)" name="name" :value="old('name')" placeholder="Nama lengkap Anda" required />
+                    <div class="space-y-4">
+                        <x-input label="Nama Lengkap (sesuai KTP)" name="name" :value="old('name')" placeholder="Nama lengkap Anda" required />
 
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                        <x-input label="NIK" name="nik" :value="old('nik')" placeholder="16 digit NIK" required />
-                        <x-input label="Tanggal Lahir" name="dob" type="date" :value="old('dob')" required />
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <x-input label="NIK" name="nik" :value="old('nik')" placeholder="16 digit NIK" required />
+                            <x-input label="Tanggal Lahir" name="dob" type="date" :value="old('dob')" required />
+                        </div>
                     </div>
 
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
                         <x-input label="Nomor HP / WhatsApp" name="phone" type="tel" :value="old('phone')" placeholder="0812xxxxxxxx" required />
                         <x-input label="Email" name="email" type="email" :value="old('email')" placeholder="nama@email.com" required />
                     </div>
 
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
                         <x-input label="Kata Sandi" name="password" type="password" placeholder="Minimal 8 karakter" required />
                         <x-input label="Konfirmasi Kata Sandi" name="password_confirmation" type="password" placeholder="Ulangi kata sandi" required />
                     </div>

@@ -31,7 +31,9 @@
                         </button>
                     </div>
 
-                    <x-button type="submit" class="w-full" size="lg">Masuk</x-button>
+                    <div class="pt-2">
+                        <x-button type="submit" class="w-full" size="lg">Masuk</x-button>
+                    </div>
                 </form>
 
                 <div class="mt-5 pt-5 border-t border-[#EAE5DC] text-center text-sm text-slate-700">

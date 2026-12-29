@@ -63,7 +63,8 @@
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="flex items-center justify-between h-16 gap-6">
             {{-- Left: Clean Brand Wordmark matching reference --}}
-            <a href="{{ url('/') }}" class="font-display font-bold text-lg sm:text-xl text-primary-700 hover:text-primary-800 transition-colors shrink-0">
+            <a href="{{ url('/') }}" class="inline-flex items-center gap-2.5 font-display font-bold text-lg sm:text-xl text-primary-700 hover:text-primary-800 transition-colors shrink-0">
+                <img src="{{ asset('images/logo-r4.svg') }}" alt="" aria-hidden="true" width="36" height="36" class="w-8 h-8 sm:w-9 sm:h-9 shrink-0" />
                 Rumah Sakti R4
             </a>
 
